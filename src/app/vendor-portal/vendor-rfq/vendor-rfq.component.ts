@@ -1,23 +1,38 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit , AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
+import Chart from 'chart.js/auto';
 
 @Component({
   selector: 'app-vendor-rfq',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule , FormsModule],
   templateUrl: './vendor-rfq.component.html',
   styleUrls: ['./vendor-rfq.component.css']
 })
 export class VendorRfqComponent implements OnInit {
 
   rfqData: any[] = [];
+  filteredData: any[] = [];
   pagedData: any[] = [];
+
+
   currentPage = 1;
   pageSize = 7;
   totalPages = 1;
   loading = true;
   errorMessage = '';
+
+   // ✅ Search filters
+   searchPO: string = '';
+   searchMaterial: string = '';
+   searchDate: string = '';
+
+    // ✅ Chart instance
+  rfqChart: any;
+
+  highlightedPO: string = ''; // ✅ to highlight the searched PO
 
   constructor(private http: HttpClient) {}
 
@@ -52,9 +67,13 @@ export class VendorRfqComponent implements OnInit {
           description: entry.description,
           deliveryDate: entry.deliveryDate
         }));
-        this.totalPages = Math.ceil(this.rfqData.length / this.pageSize);
+        this.filteredData = [...this.rfqData];
+        this.totalPages = Math.ceil(this.filteredData.length / this.pageSize);
+        //this.totalPages = Math.ceil(this.rfqData.length / this.pageSize);
         this.setPage(1);
         this.loading = false;
+        // ✅ Draw chart after loading data
+        this.renderRfqChart();
       },
       error: (err) => {
         console.error('Error fetching RFQ:', err);
@@ -64,12 +83,50 @@ export class VendorRfqComponent implements OnInit {
     });
   }
 
+  // ✅ Apply filters
+  applyFilters() {
+    this.filteredData = this.rfqData.filter((rfq) => {
+      const matchPO = this.searchPO ? rfq.poNumber.includes(this.searchPO.trim()) : true;
+      const matchMaterial = this.searchMaterial ? rfq.material.toLowerCase().includes(this.searchMaterial.toLowerCase()) : true;
+      const matchDate = this.searchDate ? rfq.docDate === this.searchDate : true;
+      return matchPO && matchMaterial && matchDate;
+    });
+
+    this.totalPages = Math.ceil(this.filteredData.length / this.pageSize);
+    if (this.searchPO.trim()) {
+      // ✅ Find exact match for PO
+      const index = this.filteredData.findIndex(r => r.poNumber === this.searchPO.trim());
+  
+      if (index !== -1) {
+        const targetPage = Math.floor(index / this.pageSize) + 1;
+        this.setPage(targetPage);
+  
+        // ✅ Set highlighted PO
+        this.highlightedPO = this.searchPO.trim();
+  
+      } else {
+        // PO not found → just show first page
+        this.setPage(1);
+        this.highlightedPO = '';
+      }
+  
+    } else {
+      // No PO entered → reset
+      this.setPage(1);
+      this.highlightedPO = '';
+    }
+  
+
+    // ✅ Update chart after filtering
+    this.renderRfqChart();
+  }
+
   setPage(page: number) {
     if (page < 1 || page > this.totalPages) return;
     this.currentPage = page;
     const start = (page - 1) * this.pageSize;
     const end = start + this.pageSize;
-    this.pagedData = this.rfqData.slice(start, end);
+    this.pagedData = this.filteredData.slice(start, end);
   }
 
   formatSAPDate(dateStr: string): string {
@@ -77,8 +134,54 @@ export class VendorRfqComponent implements OnInit {
     // Assuming SAP date is YYYYMMDD
     return `${dateStr.slice(6, 8)}/${dateStr.slice(4, 6)}/${dateStr.slice(0, 4)}`;
   }
+  
 
-  get pageNumbers(): number[] {
-    return Array(this.totalPages).fill(0).map((_, i) => i + 1);
+  
+
+ // ✅ Chart.js for RFQ trend
+ renderRfqChart() {
+  if (!document.getElementById('rfqChart')) return;
+
+  if (this.rfqChart) {
+    this.rfqChart.destroy(); // Destroy previous chart instance before re-rendering
   }
+
+  // Group by docDate
+  const grouped = this.filteredData.reduce((acc, curr) => {
+    acc[curr.docDate] = (acc[curr.docDate] || 0) + 1;
+    return acc;
+  }, {});
+
+  const labels = Object.keys(grouped).sort(); // sorted dates
+  const dataCounts = Object.values(grouped);
+
+  const ctx = document.getElementById('rfqChart') as HTMLCanvasElement;
+
+  this.rfqChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: 'RFQs per Date',
+        data: dataCounts,
+        backgroundColor: 'rgba(54, 162, 235, 0.6)'
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        title: {
+          display: true,
+          text: 'RFQ Trend Over Time'
+        }
+      }
+    }
+  });
 }
+
+get pageNumbers(): number[] {
+  return Array(this.totalPages).fill(0).map((_, i) => i + 1);
+}
+}
+

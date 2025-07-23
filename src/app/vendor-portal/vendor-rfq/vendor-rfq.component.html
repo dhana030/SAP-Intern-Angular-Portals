@@ -2,6 +2,44 @@
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-12 col-lg-11">
+        <div class="card shadow border-0 mb-4">
+          <div class="card-header text-white" style="background: linear-gradient(90deg, #f7c6b0 60%, #b3c9d1 100%)">
+            <h4 class="mb-0 fw-bold">RFQ Search & Insights</h4>
+          </div>
+          <div class="card-body">
+
+            <!-- ✅ Search & Filter Panel -->
+            <div class="row g-3">
+              <div class="col-md-4">
+                <input type="text" class="form-control" placeholder="Search by PO Number" [(ngModel)]="searchPO" (input)="applyFilters()">
+              </div>
+              <div class="col-md-4">
+                <input type="text" class="form-control" placeholder="Search by Material" [(ngModel)]="searchMaterial" (input)="applyFilters()">
+              </div>
+              <div class="col-md-4">
+                <input type="date" class="form-control" [(ngModel)]="searchDate" (change)="applyFilters()">
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ✅ Chart Section -->
+        <div class="card shadow border-0 mb-4">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">RFQ Trend Over Time</h5>
+          </div>
+          <div class="card-body">
+            <canvas id="rfqChart" height="100"></canvas>
+          </div>
+        </div>
+
+
+
+<div class="rfq-container py-4">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-11">
         <div class="card table-card shadow border-0">
           <div class="card-header text-white" style="background: linear-gradient(90deg, #f7c6b0 60%, #b3c9d1 100%)">
             <h4 class="mb-0 fw-bold">RFQ List</h4>
@@ -31,7 +69,8 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr *ngFor="let row of pagedData">
+                    <tr *ngFor="let row of pagedData"
+                      [class.table-warning]="row.poNumber === highlightedPO">
                       <td>{{ row.poNumber }}</td>
                       <td>{{ row.vendorId }}</td>
                       <td>{{ row.docDate }}</td>
