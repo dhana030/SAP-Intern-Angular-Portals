@@ -1,0 +1,51 @@
+<div class="page-header">
+  <h1 class="page-title">Welcome back, {{ customerName }}!</h1>
+  <p class="page-subtitle">Here's an overview of your account activity</p>
+</div>
+
+<!-- ✅ Summary Cards -->
+<div class="summary-cards">
+  <div class="summary-card" *ngFor="let card of summaryCards">
+    <div class="icon" [style.background-color]="card.color">
+      <i [class]="card.icon"></i>
+    </div>
+    <div class="value">{{ card.value }}</div>
+    <div class="label">{{ card.label }}</div>
+  </div>
+</div>
+
+<!-- ✅ Charts Row -->
+<div class="row">
+  <div class="col-lg-8">
+    <div class="chart-container">
+      <h3 class="chart-title">Monthly Sales Trend</h3>
+      <div class="chart-placeholder">
+        <canvas id="salesChart" width="400" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="chart-container">
+      <h3 class="chart-title">Payment Aging</h3>
+      <div class="chart-placeholder">
+        <canvas id="agingChart" width="400" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Recent Activity -->
+<div class="chart-container">
+  <h3 class="chart-title">Recent Activity</h3>
+  <div class="activity-list">
+    <div class="activity-item" *ngFor="let activity of recentActivities">
+      <div class="activity-icon">
+        <i [class]="activity.icon" [style.color]="activity.color"></i>
+      </div>
+      <div class="activity-content">
+        <div class="activity-title">{{ activity.title }}</div>
+        <div class="activity-time">{{ activity.time }}</div>
+      </div>
+    </div>
+  </div>
+</div>

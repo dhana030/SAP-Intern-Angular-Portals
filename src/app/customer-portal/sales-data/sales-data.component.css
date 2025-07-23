@@ -1,0 +1,62 @@
+/* Priority badges */
+.priority-high {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.priority-medium {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.priority-low {
+  background: #d4edda;
+  color: #155724;
+}
+
+/* Status badges */
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.status-active {
+  background: #198754;
+  color: white;
+}
+
+.status-pending {
+  background: #ffc107;
+  color: #000;
+}
+
+.status-completed {
+  background: #0d6efd;
+  color: #fff;
+}
+
+/* Tab styling */
+.nav-tabs {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.nav-link.active {
+  background: #0d6efd;
+  color: #fff !important;
+}
+
+.tab-pane {
+  margin-top: 1rem;
+}
+
+.table {
+  width: 100%;
+  background: #fff;
+}
+
+.page-header {
+  margin-bottom: 1rem;
+}

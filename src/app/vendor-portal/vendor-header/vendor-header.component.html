@@ -1,0 +1,51 @@
+<nav class="navbar navbar-expand-lg vendor-navbar">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold text-white" href="#">
+      <i class="fas fa-building me-2"></i>
+      Vendor Portal
+    </a>
+    <button class="btn btn-outline-light" (click)="onLogout()">
+      <i class="fas fa-sign-out-alt me-2"></i>
+      Logout
+    </button>
+  </div>
+</nav>
+<div class="vendor-layout">
+  <aside class="sidebar d-flex flex-column p-0">
+    <ul class="nav nav-pills flex-column mb-auto">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/vendor/vendor-dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+        </a>
+      </li>
+      <li>
+        <a class="nav-link" routerLink="/vendor/vendor-profile" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="fas fa-user me-2"></i> Profile
+        </a>
+      </li>
+      <li>
+        <a class="nav-link" routerLink="/vendor/vendor-purchase" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="fas fa-shopping-cart me-2"></i> Purchase
+        </a>
+      </li>
+      <li>
+        <a class="nav-link" routerLink="/vendor/vendor-rfq" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="fas fa-file-alt me-2"></i> RFQ
+        </a>
+      </li>
+      <li>
+        <a class="nav-link" routerLink="/vendor/vendor-goods-receipt" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="fas fa-file-alt me-2"></i> Goods Receipt
+        </a>
+      </li>
+      <li>
+        <a class="nav-link" routerLink="/vendor/vendor-financial-sheet" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="fas fa-file-alt me-2"></i> Finance
+        </a>
+      </li>
+    </ul>
+  </aside>
+  <main class="content-area">
+    <router-outlet></router-outlet>
+  </main>
+</div>

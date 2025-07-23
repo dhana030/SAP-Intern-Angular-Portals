@@ -1,0 +1,122 @@
+.login-container {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 60, 120, 0.12);
+  max-width: 370px;
+  margin: 60px auto;
+  padding: 40px 32px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-container h2 {
+  color: #0a3d91;
+  margin-bottom: 28px;
+  font-weight: 600;
+  font-size: 1.6rem;
+  letter-spacing: 0.5px;
+}
+
+form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="checkbox"] {
+  font-size: 1rem;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px 44px 12px 12px;
+  border: 1.5px solid #b3c6e0;
+  border-radius: 6px;
+  background: #f7faff;
+  color: #0a3d91;
+  outline: none;
+  transition: border 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+  border: 1.5px solid #0a3d91;
+  background: #fff;
+}
+
+.password-field-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.password-field-wrapper input[type="password"],
+.password-field-wrapper input[type="text"] {
+  padding-right: 44px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #0a3d91;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  font-size: 0.98rem;
+  color: #0a3d91;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+button[type="submit"] {
+  background: linear-gradient(90deg, #0a3d91 60%, #1976d2 100%);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(10, 61, 145, 0.08);
+}
+
+button[type="submit"]:hover {
+  background: linear-gradient(90deg, #1976d2 60%, #0a3d91 100%);
+  box-shadow: 0 4px 16px rgba(10, 61, 145, 0.13);
+}
+
+.error-message {
+  color: #d32f2f;
+  background: #fff3f3;
+  border: 1px solid #ffd6d6;
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin-top: 6px;
+  font-size: 0.97rem;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 24px 8px;
+    max-width: 98vw;
+  }
+}

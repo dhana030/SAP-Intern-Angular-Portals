@@ -1,0 +1,59 @@
+<div class="profile-container">
+  <!-- Loader -->
+  <div *ngIf="loading" class="text-center py-4">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-2">Loading vendor profile...</p>
+  </div>
+
+  <!-- Error message -->
+  <div *ngIf="!loading && errorMessage" class="alert alert-danger m-4 text-center">
+    <i class="fas fa-exclamation-triangle me-2"></i>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Profile card only when data is loaded -->
+  <div *ngIf="!loading && profile" class="container py-4">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-7">
+        <div class="card shadow-lg border-0" style="background: #326273; color: #fff;">
+          <div class="card-header bg-gradient text-white rounded-top-4" style="background: linear-gradient(90deg, #E39774 60%, #326273 100%)">
+            <i class="bi bi-person-circle me-2"></i>
+            <span class="fs-4 fw-bold">Vendor Profile</span>
+          </div>
+          <div class="card-body p-4">
+            <div class="mb-3 p-3 rounded-3 profile-field-row d-flex align-items-center" style="background: #EEEEEE; color: #222; transition: background 0.3s, box-shadow 0.3s; cursor: pointer;">
+              <i class="bi bi-person-badge fs-2 text-primary me-3 profile-icon"></i>
+              <span class="fw-bold text-uppercase small me-2">Vendor ID:</span>
+              <span class="fs-6">{{ profile.vendorId }}</span>
+            </div>
+            <div class="mb-3 p-3 rounded-3 profile-field-row d-flex align-items-center" style="background: #EEEEEE; color: #222; transition: background 0.3s, box-shadow 0.3s; cursor: pointer;">
+              <i class="bi bi-building fs-2 text-primary me-3 profile-icon"></i>
+              <span class="fw-bold text-uppercase small me-2">Company Name:</span>
+              <span class="fs-6">{{ profile.name }}</span>
+            </div>
+            <div class="mb-3 p-3 rounded-3 profile-field-row d-flex align-items-center" style="background: #EEEEEE; color: #222; transition: background 0.3s, box-shadow 0.3s; cursor: pointer;">
+              <i class="bi bi-geo-alt fs-2 text-primary me-3 profile-icon"></i>
+              <span class="fw-bold text-uppercase small me-2">Street Address:</span>
+              <span class="fs-6">{{ profile.street }}</span>
+            </div>
+            <div class="mb-3 p-3 rounded-3 profile-field-row d-flex align-items-center" style="background: #EEEEEE; color: #222; transition: background 0.3s, box-shadow 0.3s; cursor: pointer;">
+              <i class="bi bi-geo-fill fs-2 text-primary me-3 profile-icon"></i>
+              <span class="fw-bold text-uppercase small me-2">City:</span>
+              <span class="fs-6">{{ profile.city }}</span>
+            </div>
+            <div class="mb-3 p-3 rounded-3 profile-field-row d-flex align-items-center" style="background: #EEEEEE; color: #222; transition: background 0.3s, box-shadow 0.3s; cursor: pointer;">
+              <i class="bi bi-mailbox fs-2 text-primary me-3 profile-icon"></i>
+              <span class="fw-bold text-uppercase small me-2">Postcode:</span>
+              <span class="fs-6">{{ profile.postcode }}</span>
+            </div>
+            <div class="mb-1 p-3 rounded-3 profile-field-row d-flex align-items-center" style="background: #EEEEEE; color: #222; transition: background 0.3s, box-shadow 0.3s; cursor: pointer;">
+              <i class="bi bi-globe fs-2 text-primary me-3 profile-icon"></i>
+              <span class="fw-bold text-uppercase small me-2">Country:</span>
+              <span class="fs-6">{{ profile.country }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

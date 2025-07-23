@@ -1,0 +1,78 @@
+.rfq-container {
+  background-color: #f4f7fa;
+  min-height: calc(100vh - 76px);
+  padding-top: 0;
+}
+
+.rfq-container .container {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+.table-card {
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(50, 98, 115, 0.10);
+  overflow: hidden;
+  margin-top: 0;
+}
+
+.card-header {
+  background: linear-gradient(90deg, #f7c6b0 60%, #b3c9d1 100%) !important;
+  border: none;
+  padding: 1.5rem;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.rfq-table thead th {
+  background-color: #f7c6b0;
+  color: #326273;
+  font-weight: 700;
+  border: none;
+  padding: 1rem 0.75rem;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.rfq-table tbody td {
+  padding: 0.75rem;
+  vertical-align: middle;
+  border-color: #e3e3e3;
+  background: #fff;
+  color: #326273;
+  font-size: 0.98rem;
+}
+
+.rfq-table.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #e3ecf0;
+}
+
+.rfq-table.table-hover tbody tr:hover {
+  background-color: #b3c9d1 !important;
+  color: #222;
+  transition: background 0.2s, color 0.2s;
+}
+
+.pagination .page-link {
+  color: #326273;
+  background: #f7c6b0;
+  border: none;
+  margin: 0 2px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+.pagination .page-item.active .page-link,
+.pagination .page-link:hover {
+  background: #326273;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .rfq-table thead th,
+  .rfq-table tbody td {
+    font-size: 0.92rem;
+    padding: 0.5rem 0.3rem;
+  }
+}
