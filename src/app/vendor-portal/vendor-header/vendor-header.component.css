@@ -21,10 +21,24 @@
 }
 
 .vendor-navbar {
-  background: linear-gradient(90deg, #E39774 60%, #326273 100%) !important;
+  background: #326273 !important;
   box-shadow: 0 2px 8px rgba(50, 98, 115, 0.08);
   padding: 1rem 0;
   margin-bottom: 0;
+}
+
+.btn-logout {
+  background: #E39774;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 8px 22px;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-logout:hover, .btn-logout:focus {
+  background: #d97a50;
+  color: #fff;
 }
 
 .vendor-layout {

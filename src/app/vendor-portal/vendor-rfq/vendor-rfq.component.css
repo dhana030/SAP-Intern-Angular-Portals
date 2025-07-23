@@ -4,9 +4,10 @@
   padding-top: 0;
 }
 
-.rfq-container .container {
-  padding-top: 0 !important;
+.rfq-container .container,
+.rfq-container .row {
   margin-top: 0 !important;
+  padding-top: 0 !important;
 }
 
 .table-card {
@@ -14,7 +15,7 @@
   border-radius: 18px;
   box-shadow: 0 4px 18px rgba(50, 98, 115, 0.10);
   overflow: hidden;
-  margin-top: 0;
+  margin-top: 0 !important;
 }
 
 .card-header {
