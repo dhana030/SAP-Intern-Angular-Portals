@@ -65,7 +65,7 @@ export class VendorRfqComponent implements OnInit {
           material: entry.material,
           unit: entry.unit,
           description: entry.description,
-          deliveryDate: entry.deliveryDate
+          deliveryDate: entry.deliveryDate && entry.deliveryDate.trim() !== '' ? entry.deliveryDate : 'N/A'
         }));
         this.filteredData = [...this.rfqData];
         this.totalPages = Math.ceil(this.filteredData.length / this.pageSize);
@@ -85,37 +85,28 @@ export class VendorRfqComponent implements OnInit {
 
   // ✅ Apply filters
   applyFilters() {
+
+    const isFiltering = this.searchPO.trim() || this.searchMaterial.trim() || this.searchDate.trim();
+
     this.filteredData = this.rfqData.filter((rfq) => {
       const matchPO = this.searchPO ? rfq.poNumber.includes(this.searchPO.trim()) : true;
       const matchMaterial = this.searchMaterial ? rfq.material.toLowerCase().includes(this.searchMaterial.toLowerCase()) : true;
-      const matchDate = this.searchDate ? rfq.docDate === this.searchDate : true;
+      const matchDate = this.searchDate 
+      ? new Date(rfq.docDate).toISOString().split('T')[0] === this.searchDate 
+      : true;
       return matchPO && matchMaterial && matchDate;
     });
 
-    this.totalPages = Math.ceil(this.filteredData.length / this.pageSize);
-    if (this.searchPO.trim()) {
-      // ✅ Find exact match for PO
-      const index = this.filteredData.findIndex(r => r.poNumber === this.searchPO.trim());
-  
-      if (index !== -1) {
-        const targetPage = Math.floor(index / this.pageSize) + 1;
-        this.setPage(targetPage);
-  
-        // ✅ Set highlighted PO
-        this.highlightedPO = this.searchPO.trim();
-  
-      } else {
-        // PO not found → just show first page
-        this.setPage(1);
-        this.highlightedPO = '';
-      }
-  
+    if (isFiltering) {
+      // ✅ Show ALL filtered results (no pagination)
+      this.pagedData = [...this.filteredData];
+      this.totalPages = 1;
+      this.currentPage = 1;
     } else {
-      // No PO entered → reset
+      // ✅ Default pagination
+      this.totalPages = Math.ceil(this.filteredData.length / this.pageSize);
       this.setPage(1);
-      this.highlightedPO = '';
     }
-  
 
     // ✅ Update chart after filtering
     this.renderRfqChart();
@@ -134,6 +125,19 @@ export class VendorRfqComponent implements OnInit {
     // Assuming SAP date is YYYYMMDD
     return `${dateStr.slice(6, 8)}/${dateStr.slice(4, 6)}/${dateStr.slice(0, 4)}`;
   }
+
+  isMaterialMatch(material: string): boolean {
+    if (!this.searchMaterial || this.searchMaterial.trim() === '') return false;
+    return material.toLowerCase().includes(this.searchMaterial.toLowerCase());
+  }
+  
+  isDateMatch(dateStr: string): boolean {
+    if (!this.searchDate || this.searchDate.trim() === '') return false;
+  
+    const normalized = new Date(dateStr).toISOString().split('T')[0];
+    return normalized === this.searchDate;
+  }
+  
   
 
   

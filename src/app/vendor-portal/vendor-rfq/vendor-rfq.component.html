@@ -2,9 +2,10 @@
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-12 col-lg-11">
+        <!-- Search & Filters Bar -->
         <div class="card shadow border-0 mb-4">
           <div class="card-header text-white" style="background: linear-gradient(90deg, #f7c6b0 60%, #b3c9d1 100%)">
-            <h4 class="mb-0 fw-bold">RFQ Search & Insights</h4>
+            <h2 style="color: #326273;">RFQ Search & Insights</h2>
           </div>
           <div class="card-body">
 
@@ -27,22 +28,18 @@
         <!-- ✅ Chart Section -->
         <div class="card shadow border-0 mb-4">
           <div class="card-header bg-primary text-white">
-            <h5 class="mb-0">RFQ Trend Over Time</h5>
+            <h3 style="color: #326273;">RFQ Trend Over Time</h3>
           </div>
           <div class="card-body">
             <canvas id="rfqChart" height="100"></canvas>
           </div>
         </div>
-
-
-
-<div class="rfq-container py-4">
-  <div class="container">
-    <div class="row justify-content-center">
+      </div>
       <div class="col-12 col-lg-11">
+        <!-- RFQ List Table Card -->
         <div class="card table-card shadow border-0">
-          <div class="card-header text-white" style="background: linear-gradient(90deg, #f7c6b0 60%, #b3c9d1 100%)">
-            <h4 class="mb-0 fw-bold">RFQ List</h4>
+          <div class="card-header" style="background: linear-gradient(90deg, #f7c6b0 60%, #b3c9d1 100%)">
+            <h4 class="mb-0 fw-bold" style="color: #326273;">RFQ List</h4>
           </div>
           <div class="card-body p-0">
             <div *ngIf="loading" class="text-center py-5">
@@ -73,9 +70,11 @@
                       [class.table-warning]="row.poNumber === highlightedPO">
                       <td>{{ row.poNumber }}</td>
                       <td>{{ row.vendorId }}</td>
-                      <td>{{ row.docDate }}</td>
+                      <td 
+                      [ngStyle]="searchDate && isDateMatch(row.docDate) ? {'background-color': '#E39774', 'color': 'white'} : {}">{{ row.docDate }}</td>
                       <td>{{ row.itemNumber }}</td>
-                      <td>{{ row.material }}</td>
+                      <td
+                      [ngStyle]="searchMaterial && isMaterialMatch(row.material) ? {'background-color': '#326273', 'color': 'white'} : {}">{{ row.material }}</td>
                       <td>{{ row.unit }}</td>
                       <td>{{ row.description }}</td>
                       <td>{{ row.deliveryDate }}</td>
