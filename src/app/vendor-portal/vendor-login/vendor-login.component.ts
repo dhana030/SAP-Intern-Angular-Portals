@@ -23,7 +23,7 @@ export class VendorLoginComponent {
   constructor(
     private http: HttpClient,
     private router: Router,
-    private authService: AuthService // ✅ Inject AuthService
+    private authService: AuthService //  Inject AuthService
   ) {}
 
   login() {

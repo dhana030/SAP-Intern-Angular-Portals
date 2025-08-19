@@ -1,0 +1,156 @@
+<!-- Search & Filters Bar -->
+<div class="card shadow border-0 mb-4">
+  <div class="card-header text-white" style="background: linear-gradient(90deg, #f7c6b0 60%, #b3c9d1 100%)">
+    <h2 style="color: #326273;">Memo Analysis & Filters</h2>
+  </div>
+  <div class="card-body">
+    <!-- Filters Row -->
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label small mb-1">Document No.</label>
+        <input class="form-control" placeholder="Enter Memo Document Number"
+               [(ngModel)]="searchMemo" (input)="applyFilters()">
+      </div>
+      <div class="col-md-6">
+        <div class="form-check mt-4">
+          <input class="form-check-input" type="checkbox" [(ngModel)]="showOnlyDebit" (change)="applyFilters()" id="debitCheck">
+          <label class="form-check-label" for="debitCheck">
+            Show Debit Only
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="row mb-4">
+  <div class="col-md-3">
+    <div class="card shadow border-0 text-center">
+      <div class="card-body">
+        <h5 class="card-title" style="color: #326273;">Total Amount</h5>
+        <h3 class="text-primary">${{ totalAmount.toLocaleString() }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow border-0 text-center">
+      <div class="card-body">
+        <h5 class="card-title" style="color: #326273;">Total Memos</h5>
+        <h3 class="text-info">{{ totalCount }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow border-0 text-center">
+      <div class="card-body">
+        <h5 class="card-title" style="color: #326273;">Debit Memos</h5>
+        <h3 class="text-danger">{{ debitCount }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow border-0 text-center">
+      <div class="card-body">
+        <h5 class="card-title" style="color: #326273;">Credit Memos</h5>
+        <h3 class="text-success">{{ creditCount }}</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts Section -->
+<div class="row mb-4">
+  <div class="col-md-6">
+    <div class="card shadow border-0">
+      <div class="card-header bg-light">
+        <h4 class="mb-0 fw-bold" style="color: #326273;">Document Type Distribution</h4>
+      </div>
+      <div class="card-body memo-chart-container">
+        <canvas baseChart
+          [data]="memoTypeBarChart"
+          [type]="'bar'"
+          [options]="barChartOptions"
+          id="memoTypeBarChart"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow border-0">
+      <div class="card-header bg-light">
+        <h4 class="mb-0 fw-bold" style="color: #326273;">Debit vs Credit Memos</h4>
+      </div>
+      <div class="card-body memo-chart-container">
+        <canvas baseChart
+          [data]="debitCreditPieChart"
+          [type]="'pie'"
+          [options]="pieChartOptions"
+          id="debitCreditPieChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Memo Table -->
+<div class="card shadow border-0">
+  <div class="card-header text-white" style="background: linear-gradient(90deg, #f7c6b0 60%, #b3c9d1 100%)">
+    <h4 class="mb-0 fw-bold" style="color: #326273;">Memo Details</h4>
+  </div>
+  <div class="card-body p-0">
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-2">Loading memo data...</p>
+    </div>
+    <div *ngIf="!loading && errorMessage" class="alert alert-danger m-4 text-center">
+      <i class="fas fa-exclamation-triangle me-2"></i>
+      {{ errorMessage }}
+    </div>
+    <div *ngIf="!loading && !errorMessage">
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle memo-table">
+          <thead>
+            <tr>
+              <th>Memo Doc</th>
+              <th>Doc Year</th>
+              <th>Entry Date</th>
+              <th>Memo Type</th>
+              <th>Amount</th>
+              <th>Currency</th>
+              <th>Doc Type</th>
+              <th>Company Code</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of pagedData"
+                [ngStyle]="row.memoType.toLowerCase() === 'debit' ? {'background-color': '#fbe3d3'} : {}">
+              <td [ngStyle]="searchMemo && isMemoMatch(row) ? {'background-color': '#e3ecf0'} : {}">{{ row.memoDoc }}</td>
+              <td>{{ row.docYear }}</td>
+              <td>{{ row.entryDate }}</td>
+              <td [ngStyle]="row.memoType.toLowerCase() === 'debit' ? {'color': '#E39774', 'font-weight': 'bold'} : {'color': '#326273', 'font-weight': 'bold'}">
+                {{ row.memoType }}
+              </td>
+              <td>{{ row.currency }} {{ row.amount.toLocaleString() }}</td>
+              <td>{{ row.currency }}</td>
+              <td>{{ row.docType }}</td>
+              <td>{{ row.companyCode }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- Pagination Controls -->
+      <nav *ngIf="totalPages > 1" class="mt-3">
+        <ul class="pagination justify-content-center">
+          <li class="page-item" [class.disabled]="currentPage === 1">
+            <button class="page-link" (click)="setPage(currentPage - 1)">&laquo;</button>
+          </li>
+          <li class="page-item" *ngFor="let page of pageNumbers" [class.active]="page === currentPage">
+            <button class="page-link" (click)="setPage(page)">{{ page }}</button>
+          </li>
+          <li class="page-item" [class.disabled]="currentPage === totalPages">
+            <button class="page-link" (click)="setPage(currentPage + 1)">&raquo;</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>

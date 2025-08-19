@@ -1,0 +1,337 @@
+<div class="dashboard-container">
+  <div class="container-fluid">
+    <!-- Header Section -->
+    <div class="dashboard-header">
+      <div class="header-content">
+        <h1 class="dashboard-title">
+          <i class="bi bi-speedometer2 me-3"></i>
+          Customer Dashboard
+        </h1>
+        <p class="dashboard-subtitle">Welcome back! Here's your business overview</p>
+        <div class="customer-info">
+          <span class="customer-id">Customer ID: {{ customerId }}</span>
+          <button class="refresh-btn" (click)="loadDashboardData()" [disabled]="loading">
+            <i class="bi bi-arrow-clockwise"></i>
+            Refresh
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-section">
+      <div class="loading-content">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="loading-text">Loading your dashboard data...</p>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="errorMessage" class="error-section">
+      <div class="alert alert-danger">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        {{ errorMessage }}
+        <button class="btn btn-outline-danger ms-3" (click)="loadDashboardData()">
+          Try Again
+        </button>
+      </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div *ngIf="!loading && !errorMessage && dashboardData" class="dashboard-content">
+      
+      <!-- Summary Cards Section -->
+      <div class="summary-section">
+        <h2 class="section-title">
+          <i class="bi bi-graph-up me-2"></i>
+          Business Overview
+        </h2>
+        
+        <div class="row">
+          <!-- Sales Overview -->
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="summary-card sales-card" (click)="navigateToSales()">
+              <div class="card-header">
+                <div class="card-icon">📦</div>
+                <h3>Sales Overview</h3>
+              </div>
+              <div class="card-body">
+                <div class="metric-row">
+                  <span class="metric-label">Total Orders:</span>
+                  <span class="metric-value">{{ dashboardData.sales.totalOrders }}</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Total Value:</span>
+                  <span class="metric-value">{{ formatCurrency(dashboardData.sales.totalValue, dashboardData.sales.currency) }}</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Materials:</span>
+                  <span class="metric-value">{{ dashboardData.sales.uniqueMaterials }}</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Top Type:</span>
+                  <span class="metric-value">{{ dashboardData.sales.topOrderType }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Finance Overview -->
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="summary-card finance-card" (click)="navigateToInvoice()">
+              <div class="card-header">
+                <div class="card-icon">💰</div>
+                <h3>Finance Overview</h3>
+              </div>
+              <div class="card-body">
+                <div class="metric-row">
+                  <span class="metric-label">Total Invoices:</span>
+                  <span class="metric-value">{{ dashboardData.invoice.totalInvoices }}</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Total Value:</span>
+                  <span class="metric-value">{{ formatCurrency(dashboardData.invoice.totalNetValue, dashboardData.invoice.currency) }}</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Aging Days:</span>
+                  <span class="metric-value">{{ dashboardData.aging.averageAgingDays.toFixed(1) }}</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Outstanding:</span>
+                  <span class="metric-value">{{ formatCurrency(dashboardData.aging.totalNetValue, dashboardData.aging.currency) }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Delivery Overview -->
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="summary-card delivery-card" (click)="navigateToDelivery()">
+              <div class="card-header">
+                <div class="card-icon">🚚</div>
+                <h3>Delivery Overview</h3>
+              </div>
+              <div class="card-body">
+                <div class="metric-row">
+                  <span class="metric-label">Total Deliveries:</span>
+                  <span class="metric-value">{{ dashboardData.delivery.totalDeliveries }}</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Total Quantity:</span>
+                  <span class="metric-value">{{ dashboardData.delivery.totalQuantity }}</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Latest Date:</span>
+                  <span class="metric-value">{{ dashboardData.delivery.latestDeliveryDate }}</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Types:</span>
+                  <span class="metric-value">{{ dashboardData.delivery.deliveryTypes.length }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inquiry Overview -->
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="summary-card inquiry-card" (click)="navigateToInquiry()">
+              <div class="card-header">
+                <div class="card-icon">📋</div>
+                <h3>Inquiry Overview</h3>
+              </div>
+              <div class="card-body">
+                <div class="metric-row">
+                  <span class="metric-label">Total Inquiries:</span>
+                  <span class="metric-value">{{ dashboardData.inquiry.totalInquiries }}</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Total Value:</span>
+                  <span class="metric-value">{{ formatCurrency(dashboardData.inquiry.totalNetValue, dashboardData.inquiry.currency) }}</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Latest Date:</span>
+                  <span class="metric-value">{{ dashboardData.inquiry.latestInquiryDate }}</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Currency:</span>
+                  <span class="metric-value">{{ dashboardData.inquiry.currency }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Overall Sales Overview -->
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="summary-card overall-card" (click)="navigateToOverallSales()">
+              <div class="card-header">
+                <div class="card-icon">📊</div>
+                <h3>Overall Sales</h3>
+              </div>
+              <div class="card-body">
+                <div class="metric-row">
+                  <span class="metric-label">Total Documents:</span>
+                  <span class="metric-value">{{ dashboardData.overallSales.totalDocuments }}</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Order Value:</span>
+                  <span class="metric-value">{{ formatCurrency(dashboardData.overallSales.totalOrderValue, dashboardData.overallSales.currency) }}</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Billed Amount:</span>
+                  <span class="metric-value">{{ formatCurrency(dashboardData.overallSales.totalBilledAmount, dashboardData.overallSales.currency) }}</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Currency:</span>
+                  <span class="metric-value">{{ dashboardData.overallSales.currency }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Aging Overview -->
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="summary-card aging-card" (click)="navigateToAging()">
+              <div class="card-header">
+                <div class="card-icon">⏰</div>
+                <h3>Aging Overview</h3>
+              </div>
+              <div class="card-body">
+                <div class="metric-row">
+                  <span class="metric-label">Total Invoices:</span>
+                  <span class="metric-value">{{ dashboardData.aging.totalInvoices }}</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Net Value:</span>
+                  <span class="metric-value">{{ formatCurrency(dashboardData.aging.totalNetValue, dashboardData.aging.currency) }}</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Avg Days:</span>
+                  <span class="metric-value">{{ dashboardData.aging.averageAgingDays.toFixed(1) }}</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Status:</span>
+                  <span class="metric-value" [style.color]="getStatusColor(dashboardData.aging.averageAgingDays, 30)">
+                    {{ dashboardData.aging.averageAgingDays > 30 ? 'Overdue' : 'Current' }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions Section -->
+      <div class="actions-section">
+        <h2 class="section-title">
+          <i class="bi bi-lightning me-2"></i>
+          Quick Actions
+        </h2>
+        
+        <div class="action-buttons">
+          <button class="action-btn sales-btn" (click)="navigateToSales()">
+            <i class="bi bi-cart-plus"></i>
+            View Sales
+          </button>
+          <button class="action-btn inquiry-btn" (click)="navigateToInquiry()">
+            <i class="bi bi-question-circle"></i>
+            View Inquiries
+          </button>
+          <button class="action-btn delivery-btn" (click)="navigateToDelivery()">
+            <i class="bi bi-truck"></i>
+            View Deliveries
+          </button>
+          <button class="action-btn invoice-btn" (click)="navigateToInvoice()">
+            <i class="bi bi-receipt"></i>
+            View Invoices
+          </button>
+          <button class="action-btn aging-btn" (click)="navigateToAging()">
+            <i class="bi bi-clock-history"></i>
+            View Aging
+          </button>
+          <button class="action-btn overall-btn" (click)="navigateToOverallSales()">
+            <i class="bi bi-graph-up"></i>
+            View Overall Sales
+          </button>
+        </div>
+      </div>
+
+      <!-- Recent Activity Section -->
+      <div class="activity-section" *ngIf="recentActivity.length > 0">
+        <h2 class="section-title">
+          <i class="bi bi-activity me-2"></i>
+          Recent Activity
+        </h2>
+        
+        <div class="activity-list">
+          <div class="activity-item" *ngFor="let activity of recentActivity">
+            <div class="activity-icon" [style.background-color]="activity.color">
+              {{ activity.icon }}
+            </div>
+            <div class="activity-content">
+              <div class="activity-title">{{ activity.title }}</div>
+              <div class="activity-value">{{ activity.value }}</div>
+              <div class="activity-date">{{ activity.date }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Business Health Section -->
+      <div class="health-section">
+        <h2 class="section-title">
+          <i class="bi bi-heart-pulse me-2"></i>
+          Business Health
+        </h2>
+        
+        <div class="health-indicators">
+          <div class="health-indicator" [class.healthy]="dashboardData.sales.totalOrders > 0">
+            <div class="indicator-icon">📦</div>
+            <div class="indicator-content">
+              <div class="indicator-title">Sales Activity</div>
+              <div class="indicator-status">{{ dashboardData.sales.totalOrders > 0 ? 'Active' : 'No Activity' }}</div>
+            </div>
+          </div>
+          
+          <div class="health-indicator" [class.healthy]="dashboardData.invoice.totalInvoices > 0">
+            <div class="indicator-icon">💰</div>
+            <div class="indicator-content">
+              <div class="indicator-title">Billing Status</div>
+              <div class="indicator-status">{{ dashboardData.invoice.totalInvoices > 0 ? 'Active' : 'No Invoices' }}</div>
+            </div>
+          </div>
+          
+          <div class="health-indicator" [class.healthy]="dashboardData.delivery.totalDeliveries > 0">
+            <div class="indicator-icon">🚚</div>
+            <div class="indicator-content">
+              <div class="indicator-title">Delivery Status</div>
+              <div class="indicator-status">{{ dashboardData.delivery.totalDeliveries > 0 ? 'Active' : 'No Deliveries' }}</div>
+            </div>
+          </div>
+          
+          <div class="health-indicator" [class.healthy]="dashboardData.aging.averageAgingDays <= 30">
+            <div class="indicator-icon">⏰</div>
+            <div class="indicator-content">
+              <div class="indicator-title">Payment Health</div>
+              <div class="indicator-status">{{ dashboardData.aging.averageAgingDays <= 30 ? 'Good' : 'Needs Attention' }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && !errorMessage && !dashboardData" class="empty-state">
+      <div class="empty-content">
+        <i class="bi bi-inbox empty-icon"></i>
+        <h3>No Dashboard Data</h3>
+        <p>Unable to load dashboard data. Please check your connection and try again.</p>
+        <button class="btn btn-primary" (click)="loadDashboardData()">
+          <i class="bi bi-arrow-clockwise me-2"></i>
+          Reload Dashboard
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

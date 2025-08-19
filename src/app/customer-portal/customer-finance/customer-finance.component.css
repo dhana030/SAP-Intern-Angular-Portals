@@ -1,0 +1,16 @@
+.tile-card {
+  transition: transform 0.15s, box-shadow 0.15s;
+  cursor: pointer;
+}
+.tile-card:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 4px 16px rgba(50,98,115,0.15);
+}
+.active-finance-tab .tile-card {
+  background-color: #e3eaf3; /* light shade of #2f507b */
+  border: 1.5px solid #2f507b;
+}
+.active-finance-tab .tile-card .card-title,
+.active-finance-tab .tile-card i {
+  color: #2f507b !important;
+}

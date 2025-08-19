@@ -1,0 +1,139 @@
+/* Make memo-table identical to aging-table */
+.memo-table thead th {
+  background-color: #f7c6b0 !important;
+  color: #326273;
+  font-weight: 700;
+  border: none;
+  padding: 1rem 0.75rem;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.memo-table tbody td {
+  padding: 0.75rem;
+  vertical-align: middle;
+  border-color: #f7c6b0;
+  background: #fff;
+  color: #326273;
+  font-size: 0.98rem;
+}
+
+.memo-table.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #fbe3d3 !important;
+}
+
+.memo-table.table-hover tbody tr:hover {
+  background-color: #b3c9d1 !important;
+  transition: background-color 0.2s ease;
+}
+
+.memo-table tbody tr[style*="background-color: #fbe3d3"] {
+  background-color: #fbe3d3 !important;
+}
+
+.memo-table td[style*="background-color: #e3ecf0"] {
+  background-color: #e3ecf0 !important;
+}
+
+/* Card styles */
+.card {
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+  border-bottom: 2px solid #e9ecef;
+  font-weight: 600;
+}
+
+/* Form controls */
+.form-control {
+  border: 2px solid #e9ecef;
+  border-radius: 6px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: #326273;
+  box-shadow: 0 0 0 0.2rem rgba(50, 98, 115, 0.25);
+}
+
+.form-check-input:checked {
+  background-color: #326273;
+  border-color: #326273;
+}
+
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(50, 98, 115, 0.25);
+}
+
+/* Pagination styles */
+.pagination {
+  margin-bottom: 1.25rem;
+}
+
+.pagination .page-link {
+  color: #326273;
+  border: 1px solid #dee2e6;
+  background-color: #fbe3d3;
+  transition: all 0.2s ease;
+}
+
+.pagination .page-link:hover {
+  background-color: #e3ecf0;
+  border-color: #326273;
+  color: #326273;
+}
+
+.pagination .page-item.active .page-link {
+  background-color: #326273;
+  border-color: #326273;
+  color: white;
+}
+
+.pagination .page-item.disabled .page-link {
+  color: #6c757d;
+  background-color: #fbe3d3;
+  border-color: #dee2e6;
+}
+
+/* Chart container styles */
+.memo-chart-container {
+  position: relative;
+  height: 300px;
+}
+
+.memo-chart-container canvas {
+  height: 300px !important;
+  width: 100% !important;
+}
+
+/* Badge styles */
+.badge {
+  font-size: 0.75rem;
+  padding: 0.35em 0.65em;
+  border-radius: 0.375rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .memo-table thead th,
+  .memo-table tbody td {
+    font-size: 0.8rem;
+    padding: 8px 4px;
+  }
+  
+  .memo-chart-container {
+    height: 250px;
+  }
+  
+  .memo-chart-container canvas {
+    height: 250px !important;
+  }
+}

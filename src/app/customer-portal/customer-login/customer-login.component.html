@@ -1,10 +1,95 @@
 <div class="login-container">
-  <h2>Customer Portal Login</h2>
+  <div class="row justify-content-center align-items-center min-vh-100">
+    <div class="col-md-6 col-lg-4">
+      <div class="login-card">
+        <div class="card shadow-lg border-0">
+          <div class="card-header text-center py-4">
+            <h2 class="login-title mb-0">Customer Portal</h2>
+            <p class="login-subtitle mb-0">Sign in to your account</p>
+          </div>
+          
+          <div class="card-body p-4">
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+              
+              <!-- Customer ID Field -->
+              <div class="form-group mb-3">
+                <label for="customerId" class="form-label">Customer ID</label>
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-person"></i>
+                  </span>
+                  <input 
+                    type="text" 
+                    id="customerId"
+                    formControlName="customerId"
+                    class="form-control"
+                    placeholder="Enter your customer ID"
+                    [class.is-invalid]="loginForm.get('customerId')?.invalid && loginForm.get('customerId')?.touched"
+                  >
+                </div>
+                <div class="invalid-feedback" *ngIf="loginForm.get('customerId')?.invalid && loginForm.get('customerId')?.touched">
+                  Customer ID is required
+                </div>
+              </div>
 
-  <div class="login-form">
-    <input type="text" placeholder="Username" [(ngModel)]="username">
-    <input type="password" placeholder="Password" [(ngModel)]="password">
-    <button routerlink ="customer/dashboard">Login</button>
+              <!-- Password Field -->
+              <div class="form-group mb-4">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-lock"></i>
+                  </span>
+                  <input 
+                    [type]="showPassword ? 'text' : 'password'"
+                    id="password"
+                    formControlName="password"
+                    class="form-control"
+                    placeholder="Enter your password"
+                    [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+                  >
+                  <button 
+                    type="button" 
+                    class="btn btn-outline-secondary password-toggle"
+                    (click)="togglePasswordVisibility()"
+                  >
+                    <i [class]="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+                  </button>
+                </div>
+                <div class="invalid-feedback" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+                  Password is required
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="d-grid mb-3">
+                <button 
+                  type="submit" 
+                  class="btn btn-primary login-btn"
+                  [disabled]="loginForm.invalid || loading"
+                >
+                  <span *ngIf="!loading">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>
+                    Sign In
+                  </span>
+                  <span *ngIf="loading" class="d-flex align-items-center justify-content-center">
+                    <div class="spinner-border spinner-border-sm me-2" role="status">
+                      <span class="visually-hidden">Loading...</span>
+                    </div>
+                    Signing In...
+                  </span>
+                </button>
+              </div>
+
+              <!-- Response Message -->
+              <div *ngIf="responseMessage" class="alert" [class]="loginSuccess ? 'alert-success' : 'alert-danger'">
+                <i [class]="loginSuccess ? 'bi bi-check-circle' : 'bi bi-exclamation-circle'"></i>
+                {{ responseMessage }}
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
-

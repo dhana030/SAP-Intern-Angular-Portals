@@ -13,7 +13,7 @@
 .purchase-table-card {
   border: none;
   border-radius: 18px;
-  box-shadow: 0 4px 18px rgba(227, 151, 116, 0.10);
+  box-shadow: 0 4px 18px rgba(50, 98, 115, 0.10);
   overflow: hidden;
   margin-top: 0 !important;
 }
@@ -24,7 +24,6 @@
   padding: 1.5rem;
   font-weight: 600;
   font-size: 1.2rem;
-  color: #326273;
 }
 
 .purchase-table thead th {
@@ -71,19 +70,78 @@
   color: #fff;
 }
 
-.btn-toggle-chart {
-  background: #326273;
-  color: #fff;
-  border: 1px solid #326273;
-  font-weight: 600;
-  border-radius: 6px;
-  padding: 6px 18px;
-  transition: background 0.2s, color 0.2s, border 0.2s;
+/* Summary Cards Section */
+.summary-cards-section {
+  margin-bottom: 30px;
 }
-.btn-toggle-chart:hover, .btn-toggle-chart:focus {
-  background: #254a5d;
-  color: #fff;
-  border-color: #254a5d;
+
+.summary-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  height: 100%;
+  transition: all 0.3s ease;
+  border: 1px solid #e5e7eb;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.summary-card-header {
+  background: linear-gradient(135deg, #f7c6b0 0%, #E39774 100%);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.summary-icon {
+  font-size: 24px;
+  background: rgba(255, 255, 255, 0.2);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.summary-card-header h4 {
+  color: #326273;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.summary-card-body {
+  padding: 20px;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.summary-value {
+  color: #326273;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.summary-label {
+  color: #333333;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.table-warning {
+  background-color: #fffa8b !important;
+  font-weight: bold;
 }
 
 @media (max-width: 900px) {
@@ -91,5 +149,34 @@
   .purchase-table tbody td {
     font-size: 0.92rem;
     padding: 0.5rem 0.3rem;
+  }
+}
+
+/* Responsive adjustments for summary cards */
+@media (max-width: 768px) {
+  .summary-card-header {
+    padding: 15px;
+  }
+  
+  .summary-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+  
+  .summary-card-header h4 {
+    font-size: 14px;
+  }
+  
+  .summary-card-body {
+    padding: 15px;
+  }
+  
+  .summary-value {
+    font-size: 24px;
+  }
+  
+  .summary-label {
+    font-size: 12px;
   }
 }

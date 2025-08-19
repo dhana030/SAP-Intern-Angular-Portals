@@ -2,9 +2,102 @@
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-12 col-lg-11">
+        <!-- Search Filters -->
+        <div class="card shadow border-0 mb-3">
+          <div class="card-header text-white" style="background: linear-gradient(90deg,#f7c6b0 60%,#b3c9d1 100%)">
+            <h4 class="mb-0 fw-bold" style="color: #326273; font-size: 1.2rem;">Search & Filters</h4>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-4 d-flex flex-column h-100 justify-content-end">
+                <label class="form-label small mb-1">Material Doc</label>
+                <input class="form-control" [(ngModel)]="searchMaterialDoc" (input)="applyFilters()">
+              </div>
+              <div class="col-md-4 d-flex flex-column h-100 justify-content-end">
+                <label class="form-label small mb-1">Material</label>
+                <input class="form-control" [(ngModel)]="searchMaterial" (input)="applyFilters()">
+              </div>
+              <div class="col-md-4 d-flex flex-column h-100 justify-content-end">
+                <label class="form-label small mb-1">Entry Date</label>
+                <input type="date" class="form-control" [(ngModel)]="searchEntryDate" (change)="applyFilters()">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Cards Section -->
+        <div class="summary-cards-section mb-4" *ngIf="!loading && !errorMessage">
+          <div class="row">
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="summary-card">
+                <div class="summary-card-header">
+                  <div class="summary-icon">📦</div>
+                  <h4>Total Receipts</h4>
+                </div>
+                <div class="summary-card-body">
+                  <div class="summary-value">{{ totalGoodsReceipts }}</div>
+                  <div class="summary-label">Goods Receipts</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="summary-card">
+                <div class="summary-card-header">
+                  <div class="summary-icon">📊</div>
+                  <h4>Total Quantity</h4>
+                </div>
+                <div class="summary-card-body">
+                  <div class="summary-value">{{ totalQuantityReceived.toFixed(0) }}</div>
+                  <div class="summary-label">Units Received</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="summary-card">
+                <div class="summary-card-header">
+                  <div class="summary-icon">🧪</div>
+                  <h4>Unique Materials</h4>
+                </div>
+                <div class="summary-card-body">
+                  <div class="summary-value">{{ uniqueMaterialsReceived }}</div>
+                  <div class="summary-label">Different Materials</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="summary-card">
+                <div class="summary-card-header">
+                  <div class="summary-icon">📅</div>
+                  <h4>Latest Receipt</h4>
+                </div>
+                <div class="summary-card-body">
+                  <div class="summary-value">{{ latestReceiptDate }}</div>
+                  <div class="summary-label">Most Recent</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart Section -->
+        <div class="card shadow border-0 mb-4">
+          <div class="card-header d-flex justify-content-between align-items-center bg-light">
+            <h4 class="mb-0 fw-bold" style="color: #326273; font-size: 1.2rem;">{{ showChartType === 'daily' ? 'Quantity Received per Day' : 'Material Distribution' }}</h4>
+            <button class="btn btn-sm btn-toggle-chart" (click)="toggleChart(showChartType === 'daily' ? 'materialPie' : 'daily')">
+              {{ showChartType === 'daily' ? 'Show by Material' : 'Show by Date' }}
+            </button>
+          </div>
+          <div class="card-body">
+            <canvas id="goodsChart"></canvas>
+          </div>
+        </div>
+
         <div class="card goods-table-card shadow border-0">
-          <div class="card-header text-white" style="background: linear-gradient(90deg, #fbe3d3 60%, #f7c6b0 100%)">
-            <h4 class="mb-0 fw-bold">Goods Receipt</h4>
+          <div class="card-header text-white" style="background: linear-gradient(90deg, #f7c6b0 60%, #b3c9d1 100%)">
+            <h4 class="mb-0 fw-bold" style="color: #326273; font-size: 1.2rem;">Goods Receipt</h4>
           </div>
           <div class="card-body p-0">
             <div *ngIf="loading" class="text-center py-5">
@@ -33,13 +126,13 @@
                   </thead>
                   <tbody>
                     <tr *ngFor="let row of pagedData">
-                      <td>{{ row.materialDoc }}</td>
+                      <td [ngStyle]="searchMaterialDoc && isMaterialDocMatch(row.materialDoc) ? {'background-color': '#326273', 'color': 'white'} : {}">{{ row.materialDoc }}</td>
                       <td>{{ row.docYear }}</td>
                       <td>{{ row.postDate }}</td>
-                      <td>{{ row.entryDate }}</td>
+                      <td [ngStyle]="searchEntryDate && isEntryDateMatch(row.entryDate) ? {'background-color': '#E39774', 'color': 'white'} : {}">{{ row.entryDate }}</td>
                       <td>{{ row.poNumber }}</td>
                       <td>{{ row.poItem }}</td>
-                      <td>{{ row.material }}</td>
+                      <td [ngStyle]="searchMaterial && isMaterialMatch(row.material) ? {'background-color': '#326273', 'color': 'white'} : {}">{{ row.material }}</td>
                       <td>{{ row.quantity }}</td>
                       <td>{{ row.unit }}</td>
                     </tr>
@@ -62,6 +155,7 @@
             </div>
           </div>
         </div>
+
       </div>
     </div>
   </div>

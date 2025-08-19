@@ -2,7 +2,7 @@
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-12 col-lg-11">
-        <!-- ✅ Search Filters -->
+        <!-- Search Filters -->
         <div class="card shadow border-0 mb-3">
           <div class="card-header text-white" style="background: linear-gradient(90deg,#f7c6b0 60%,#b3c9d1 100%)">
             <h4 class="mb-0 fw-bold" style="color: #326273; font-size: 1.2rem;">Search & Filters</h4>
@@ -20,8 +20,6 @@
               <div class="col-md-3 d-flex flex-column h-100 justify-content-end">
                 <label class="form-label small mb-1">Doc Date</label>
                 <input type="date" class="form-control" [(ngModel)]="searchDocDate" (change)="applyFilters()">
-                <!-- Optional helper text below -->
-                <!-- <small class="form-text text-muted">Select the document date</small> -->
               </div>
               <div class="col-md-3 d-flex flex-column h-100 justify-content-end">
                 <label class="form-label small mb-1">Delivery Date</label>
@@ -31,7 +29,64 @@
           </div>
         </div>
 
-        <!-- ✅ Chart Section -->
+        <!-- Summary Cards Section -->
+        <div class="summary-cards-section mb-4" *ngIf="!loading && !errorMessage">
+          <div class="row">
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="summary-card">
+                <div class="summary-card-header">
+                  <div class="summary-icon">📋</div>
+                  <h4>Total POs</h4>
+                </div>
+                <div class="summary-card-body">
+                  <div class="summary-value">{{ totalPurchaseOrders }}</div>
+                  <div class="summary-label">Purchase Orders</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="summary-card">
+                <div class="summary-card-header">
+                  <div class="summary-icon">🧪</div>
+                  <h4>Unique Materials</h4>
+                </div>
+                <div class="summary-card-body">
+                  <div class="summary-value">{{ uniqueMaterials }}</div>
+                  <div class="summary-label">Different Materials</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="summary-card">
+                <div class="summary-card-header">
+                  <div class="summary-icon">⚠️</div>
+                  <h4>Overdue Orders</h4>
+                </div>
+                <div class="summary-card-body">
+                  <div class="summary-value">{{ overdueOrders }}</div>
+                  <div class="summary-label">Past Due Date</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="summary-card">
+                <div class="summary-card-header">
+                  <div class="summary-icon">📅</div>
+                  <h4>Latest PO Date</h4>
+                </div>
+                <div class="summary-card-body">
+                  <div class="summary-value">{{ latestPODate }}</div>
+                  <div class="summary-label">Most Recent</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart Section -->
         <div class="card shadow border-0 mb-4">
           <div class="card-header d-flex justify-content-between align-items-center bg-light">
             <h4 class="mb-0 fw-bold" style="color: #326273; font-size: 1.2rem;">{{ chartMode === 'time' ? 'PO Trend by Date' : 'PO Distribution by Material' }}</h4>
@@ -77,16 +132,16 @@
                       <td
                       [class.table-warning]="row.poNumber === highlightedPO">{{ row.vendorId }}</td>
                       <td>{{ row.poNumber }}</td>
-                      <!-- ✅ Highlight matching Doc Date -->
+                      <!-- Highlight matching Doc Date -->
                       <td [ngStyle]="isDocDateMatch(row.docDate) ? {'background-color': '#E39774','color':'white'} : {}">
                         {{ row.docDate }}
                       </td>
-                      <!-- ✅ Highlight matching Delivery Date -->
+                      <!-- Highlight matching Delivery Date -->
                       <td [ngStyle]="isDeliveryDateMatch(row.deliveryDate) ? {'background-color': '#326273','color':'white'} : {}">
                         {{ row.deliveryDate }}
                       </td>
 
-                      <!-- ✅ Highlight matching Material -->
+                      <!-- Highlight matching Material -->
                       <td [ngStyle]="isMaterialMatch(row.material) ? {'background-color': '#E39774','color':'white'} : {}">
                         {{ row.material }}
                       </td>

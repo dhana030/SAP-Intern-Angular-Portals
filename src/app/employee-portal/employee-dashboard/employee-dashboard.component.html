@@ -1,0 +1,152 @@
+<div class="dashboard-container">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p>Loading dashboard data...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <!-- Dashboard Content -->
+  <div *ngIf="!loading && !error" class="dashboard-content">
+    
+    <!-- 1. Welcome Section (Top) -->
+    <div class="welcome-section">
+      <div class="welcome-header">
+        <h1>{{ getGreeting() }}, {{ dashboardSummary.employeeName }}!</h1>
+        <p class="welcome-subtitle">Here's your work overview for today</p>
+      </div>
+    </div>
+
+    <!-- Main Dashboard Grid -->
+    <div class="dashboard-grid">
+      
+      <!-- 2. Leave Management Hub (Left Column) -->
+      <div class="leave-section">
+        <div class="section-header">
+          <h2>Leave Management</h2>
+        </div>
+        
+        <div class="summary-cards">
+          <div class="summary-card">
+            <div class="card-header">
+              <span class="card-icon">📅</span>
+              <h3>Total Leave Taken</h3>
+            </div>
+            <div class="card-body">
+              <p class="card-value">{{ dashboardSummary.totalLeaveTaken }} days</p>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="card-header">
+              <span class="card-icon">📊</span>
+              <h3>Leave This Month</h3>
+            </div>
+            <div class="card-body">
+              <p class="card-value">{{ dashboardSummary.leaveThisMonth }} days</p>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="card-header">
+              <span class="card-icon">🏷️</span>
+              <h3>Most Frequent Leave Type</h3>
+            </div>
+            <div class="card-body">
+              <p class="card-value">{{ dashboardSummary.mostFrequentLeaveType || 'No leave taken' }}</p>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="card-header">
+              <span class="card-icon">🕒</span>
+              <h3>Latest Leave Request</h3>
+            </div>
+            <div class="card-body">
+              <p class="card-value">{{ getLatestLeaveFormatted() }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Pay & Work Overview (Right Column) -->
+      <div class="pay-section">
+        <div class="section-header">
+          <h2>Pay & Work Overview</h2>
+        </div>
+        
+        <div class="summary-cards">
+          <div class="summary-card">
+            <div class="card-header">
+              <span class="card-icon">💰</span>
+              <h3>Basic Pay This Month</h3>
+            </div>
+            <div class="card-body">
+              <p class="card-value">{{ getFormattedAmount() }}</p>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="card-header">
+              <span class="card-icon">⏰</span>
+              <h3>Working Hours This Month</h3>
+            </div>
+            <div class="card-body">
+              <p class="card-value">{{ getWorkingHoursFormatted() }}</p>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="card-header">
+              <span class="card-icon">📋</span>
+              <h3>PayScale Group/Level</h3>
+            </div>
+            <div class="card-body">
+              <p class="card-value">{{ getPayScaleFormatted() }}</p>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="card-header">
+              <span class="card-icon">🏢</span>
+              <h3>Cost Center</h3>
+            </div>
+            <div class="card-body">
+              <p class="card-value">{{ dashboardSummary.costCenter }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Quick Actions (Bottom) -->
+    <div class="quick-actions-section">
+      <div class="section-header">
+        <h2>Quick Actions</h2>
+      </div>
+      
+      <div class="action-buttons">
+        
+        <button class="action-btn" (click)="viewProfile()">
+          <span class="btn-icon">👤</span>
+          <span class="btn-text">View Profile</span>
+        </button>
+
+        <button class="action-btn" (click)="requestLeave()">
+          <span class="btn-icon">📝</span>
+          <span class="btn-text">Leave details</span>
+        </button>
+
+        <button class="action-btn" (click)="viewPayslip()">
+          <span class="btn-icon">📄</span>
+          <span class="btn-text">View Payslip</span>
+        </button>
+
+      </div>
+    </div>
+  </div>
+</div>

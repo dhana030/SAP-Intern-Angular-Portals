@@ -13,7 +13,7 @@ export class VendorHeaderComponent {
   constructor(private router: Router) {}
 
   onLogout() {
-    this.router.navigate(['/login']);
+    this.router.navigate(['/portal-selection']);
   }
 
 }

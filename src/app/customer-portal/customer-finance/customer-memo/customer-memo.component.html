@@ -1,0 +1,192 @@
+<div class="memo-container">
+  <div class="container-fluid">
+    <!-- Search/Filter Section -->
+    <div class="filter-section">
+      <div class="filter-header">
+        <h2>Memo Search & Filters</h2>
+        <p>Quickly find and filter your memo information</p>
+      </div>
+      <div class="filter-body">
+        <div class="filter-row">
+          <div class="filter-group">
+            <label for="memoSearch">Memo ID</label>
+            <input 
+              type="text" 
+              id="memoSearch" 
+              placeholder="Enter memo ID"
+              [(ngModel)]="searchTerm"
+              (input)="onSearchChange()">
+          </div>
+          <div class="filter-actions">
+            <button class="clear-btn" (click)="clearSearch()">
+              <i class="clear-icon">🔄</i>
+              Clear Filter
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Cards Section -->
+    <div class="summary-cards-section" *ngIf="filteredData.length && !loading">
+      <div class="row">
+        <div class="col-lg-3 col-md-6 mb-3">
+          <div class="summary-card">
+            <div class="summary-card-header">
+              <div class="summary-icon">💰</div>
+              <h4>Total Net Value</h4>
+            </div>
+            <div class="summary-card-body">
+              <div class="summary-value">{{ formatCurrency(totalNetValue) }}</div>
+              <div class="summary-label">Sum of all Net Value</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+          <div class="summary-card">
+            <div class="summary-card-header">
+              <div class="summary-icon">📊</div>
+              <h4>Total Tax Amount</h4>
+            </div>
+            <div class="summary-card-body">
+              <div class="summary-value">{{ formatCurrency(totalTaxAmount) }}</div>
+              <div class="summary-label">Sum of all Tax Amount</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-3">
+          <div class="summary-card">
+            <div class="summary-card-header">
+              <div class="summary-icon">🔁</div>
+              <h4>Total Memos</h4>
+            </div>
+            <div class="summary-card-body">
+              <div class="summary-value">{{ filteredData.length }}</div>
+              <div class="summary-label">Count of all memos</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-3">
+          <div class="summary-card">
+            <div class="summary-card-header">
+              <div class="summary-icon">➕</div>
+              <h4>Debit Memos</h4>
+            </div>
+            <div class="summary-card-body">
+              <div class="summary-value">{{ debitCount }}</div>
+              <div class="summary-label">Debit Memos Count</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-3">
+          <div class="summary-card">
+            <div class="summary-card-header">
+              <div class="summary-icon">➖</div>
+              <h4>Credit Memos</h4>
+            </div>
+            <div class="summary-card-body">
+              <div class="summary-value">{{ creditCount }}</div>
+              <div class="summary-label">Credit Memos Count</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-section" *ngIf="filteredData.length && !loading">
+      <div class="card shadow-sm">
+        <div class="card-header">
+          <div class="chart-header-content">
+            <h3 class="mb-0">
+              <i class="bi bi-bar-chart-line me-2"></i>
+              Memo Analytics - Net Value by Memo Type
+            </h3>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="chart-container">
+            <canvas id="memoChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Table Section -->
+    <div class="row">
+      <div class="col-12">
+        <div class="card shadow-sm">
+          <div class="card-header">
+            <h3 class="mb-0">
+              <i class="bi bi-receipt me-2"></i>
+              Customer Memo Information
+            </h3>
+            <p class="mb-0 text-light">Customer ID: {{ customerId }}</p>
+          </div>
+          <div class="card-body">
+            <!-- Loading State -->
+            <div *ngIf="loading" class="text-center py-4">
+              <div class="spinner-border" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+              <p class="mt-2">Loading memo data...</p>
+            </div>
+            <!-- Error State -->
+            <div *ngIf="errorMessage" class="alert alert-danger">
+              <i class="bi bi-exclamation-triangle me-2"></i>
+              {{ errorMessage }}
+            </div>
+            <!-- Data Table -->
+            <div *ngIf="!loading && !errorMessage">
+              <div *ngIf="filteredData.length === 0" class="text-center py-4">
+                <i class="bi bi-inbox text-muted" style="font-size: 3rem;"></i>
+                <p class="text-muted mt-2">No memo data found for this customer.</p>
+              </div>
+              <div *ngIf="filteredData.length > 0" class="table-responsive">
+                <table class="table table-striped table-hover">
+                  <thead>
+                    <tr>
+                      <th>Memo ID</th>
+                      <th>Type</th>
+                      <th>Reference Doc</th>
+                      <th>Customer</th>
+                      <th>Billing Date</th>
+                      <th>Created Date</th>
+                      <th>Created By</th>
+                      <th>Currency</th>
+                      <th>Net Value</th>
+                      <th>Tax Amount</th>
+                      <th>Sales Org</th>
+                      <th>Dist Channel</th>
+                      <th>Division</th>
+                      <th>Direction</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let memo of paginatedMemoData">
+                      <td>{{ memo.memoId }}</td>
+                      <td>{{ memo.memoType }}</td>
+                      <td>{{ memo.referenceDoc }}</td>
+                      <td>{{ memo.customerName }}</td>
+                      <td>{{ memo.billingDate }}</td>
+                      <td>{{ memo.createdDate }}</td>
+                      <td>{{ memo.createdBy }}</td>
+                      <td>{{ memo.currency }}</td>
+                      <td>{{ memo.netValue }}</td>
+                      <td>{{ memo.taxAmount }}</td>
+                      <td>{{ memo.salesOrg }}</td>
+                      <td>{{ memo.distChannel }}</td>
+                      <td>{{ memo.division }}</td>
+                      <td>{{ memo.memoDirection }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- Pagination Info and Controls can be added here if needed -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

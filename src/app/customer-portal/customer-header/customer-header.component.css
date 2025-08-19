@@ -1,0 +1,179 @@
+/* Header Container */
+.header-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f8f9fa;
+}
+
+/* Top Navbar */
+.top-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #2f507b 0%, #3a5f8a 100%);
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 10px rgba(47, 80, 123, 0.2);
+  z-index: 1000;
+}
+
+.navbar-brand h1 {
+  color: white;
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.logout-btn {
+  background: #f58979;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logout-btn:hover {
+  background: #f47a6a;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245, 137, 121, 0.3);
+}
+
+.logout-btn i {
+  font-size: 1rem;
+}
+
+/* Main Content Area */
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Side Navbar */
+.side-navbar {
+  width: 250px;
+  background: linear-gradient(180deg, #2f507b 0%, #3a5f8a 100%);
+  box-shadow: 2px 0 10px rgba(47, 80, 123, 0.1);
+  overflow-y: auto;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item {
+  margin: 0;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+}
+
+.nav-link:hover {
+  background-color: rgba(245, 137, 121, 0.1);
+  color: #f58979;
+  border-left-color: #f58979;
+}
+
+.nav-link.selected,
+.nav-link.active {
+  background-color: rgba(245, 137, 121, 0.15);
+  color: #f58979;
+  border-left-color: #f58979;
+  font-weight: 600;
+}
+
+.nav-link i {
+  font-size: 1.1rem;
+  width: 20px;
+  text-align: center;
+}
+
+/* Content Area */
+.content-area {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  background-color: #f8f9fa;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .top-navbar {
+    padding: 1rem;
+  }
+  
+  .navbar-brand h1 {
+    font-size: 1.5rem;
+  }
+  
+  .side-navbar {
+    width: 200px;
+  }
+  
+  .nav-link {
+    padding: 0.875rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .content-area {
+    padding: 1rem;
+  }
+}
+
+/* Scrollbar Styling */
+.side-navbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.side-navbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.side-navbar::-webkit-scrollbar-thumb {
+  background: rgba(245, 137, 121, 0.5);
+  border-radius: 3px;
+}
+
+.side-navbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 137, 121, 0.7);
+}
+
+/* Animation for nav items */
+.nav-link {
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(245, 137, 121, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.nav-link:hover::before {
+  left: 100%;
+}

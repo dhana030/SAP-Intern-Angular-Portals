@@ -1,0 +1,124 @@
+<div class="container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <h2>Employee Payslip Viewer</h2>
+  </div>
+
+  <!-- Loading and Error States -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading payslip data...</p>
+  </div>
+  
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <!-- Single Employee Summary Cards Section -->
+  <div *ngIf="payslipData.length > 0" class="summary-section">
+    <div class="summary-card">
+      <div class="card-header">
+        <span class="card-icon">💰</span>
+        <h3>Basic Pay This Month</h3>
+      </div>
+      <div class="card-body">
+        <p class="card-value">{{ getBasicPayFormatted() }}</p>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="card-header">
+        <span class="card-icon">⏰</span>
+        <h3>Working Hours This Month</h3>
+      </div>
+      <div class="card-body">
+        <p class="card-value">{{ getWorkingHoursFormatted() }}</p>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="card-header">
+        <span class="card-icon">📊</span>
+        <h3>PayScale Group / Level</h3>
+      </div>
+      <div class="card-body">
+        <p class="card-value">{{ getPayScaleFormatted() }}</p>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="card-header">
+        <span class="card-icon">🏢</span>
+        <h3>Cost Center</h3>
+      </div>
+      <div class="card-body">
+        <p class="card-value">{{ getCostCenterFormatted() }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart Section -->
+  <div *ngIf="payslipData.length > 0" class="charts-section">
+    <div class="chart-container">
+      <div class="chart-header">
+        <h3>Salary Trend Over Time</h3>
+        <p class="chart-note">Note: Chart will display more data points when multiple months of data are available.</p>
+      </div>
+      <div class="chart-body">
+        <canvas #lineChart width="400" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payslip Details Table -->
+  <div *ngIf="payslipData.length > 0" class="payslip-section">
+    <div class="table-header">
+      <h3>Employee Payslip Details</h3>
+      <button (click)="downloadPayslip()" class="download-btn">
+        📄 Download Payslip
+      </button>
+    </div>
+    
+    <div class="table-container">
+      <table class="payslip-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Employee ID</th>
+            <th>Position</th>
+            <th>Cost Center</th>
+            <th>Company Code</th>
+            <th>Pay Scale</th>
+            <th>Amount</th>
+            <th>Wage Type</th>
+            <th>Working Hours</th>
+            <th>Date of Birth</th>
+            <th>Gender</th>
+            <th>Nationality</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let payslip of payslipData">
+            <td>{{ payslip.name }}</td>
+            <td>{{ payslip.employeeId }}</td>
+            <td>{{ payslip.position }}</td>
+            <td>{{ payslip.costCenter }}</td>
+            <td>{{ payslip.companyCode }}</td>
+            <td>{{ getPayScale(payslip) }}</td>
+            <td>{{ getFormattedAmount(payslip) }}</td>
+            <td>{{ payslip.wageType }}</td>
+            <td>{{ payslip.workingHours }}</td>
+            <td>{{ payslip.dob }}</td>
+            <td>{{ payslip.gender }}</td>
+            <td>{{ payslip.nationality }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- No Data Message -->
+  <div *ngIf="!loading && !error && payslipData.length === 0" class="no-data">
+    <p>No payslip data available.</p>
+  </div>
+</div>

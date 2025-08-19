@@ -1,39 +1,62 @@
-<div class="login-container">
-  <h2>Welcome! Please Login</h2>
+<div class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="card-body">
+        <div class="text-center">
+          <h2 class="login-title">Vendor Portal</h2>
+          <p class="login-subtitle">Welcome! Please Login</p>
+        </div>
 
-  <form (ngSubmit)="login()">
-    <input 
-      type="text" 
-      placeholder="Vendor ID" 
-      [(ngModel)]="lifnr" 
-      name="lifnr" 
-      required
-    />
+        <form (ngSubmit)="login()" class="login-form">
+          <div class="form-group">
+            <label for="vendorId" class="form-label">Vendor ID</label>
+            <input 
+              type="text" 
+              class="form-control"
+              id="vendorId"
+              placeholder="Enter your Vendor ID" 
+              [(ngModel)]="lifnr" 
+              name="lifnr" 
+              required
+            />
+          </div>
 
-    <div class="password-field-wrapper">
-      <input 
-        [type]="showPassword ? 'text' : 'password'" 
-        placeholder="Password" 
-        [(ngModel)]="password" 
-        name="password" 
-        required
-      />
-      <span class="toggle-password" (click)="togglePasswordVisibility()">
-        <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-        <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.956 9.956 0 012.293-3.95m3.362-2.7A9.956 9.956 0 0112 5c4.478 0 8.268 2.943 9.542 7a9.973 9.973 0 01-4.043 5.197M15 12a3 3 0 11-6 0 3 3 0 016 0zm6 6L6 6"/></svg>
-      </span>
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <div class="password-field-wrapper">
+              <input 
+                [type]="showPassword ? 'text' : 'password'" 
+                class="form-control"
+                id="password"
+                placeholder="Enter your password" 
+                [(ngModel)]="password" 
+                name="password" 
+                required
+              />
+              <span class="toggle-password" (click)="togglePasswordVisibility()">
+                <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.956 9.956 0 012.293-3.95m3.362-2.7A9.956 9.956 0 0112 5c4.478 0 8.268 2.943 9.542 7a9.973 9.973 0 01-4.043 5.197M15 12a3 3 0 11-6 0 3 3 0 016 0zm6 6L6 6"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="rememberMe" [(ngModel)]="rememberMe" name="rememberMe" />
+            <label class="form-check-label" for="rememberMe">
+              Remember Me
+            </label>
+          </div>
+
+          <button type="submit" class="login-btn">
+            <span class="btn-text">Login</span>
+          </button>
+
+          <!-- Show error if any -->
+          <div *ngIf="errorMessage" class="alert-danger">
+            {{ errorMessage }}
+          </div>
+        </form>
+      </div>
     </div>
-
-    <label>
-      <input type="checkbox" [(ngModel)]="rememberMe" name="rememberMe" />
-      Remember Me
-    </label>
-
-    <button type="submit">Login</button>
-
-    <!-- Show error if any -->
-    <div *ngIf="errorMessage" class="error-message">
-      {{ errorMessage }}
-    </div>
-  </form>
+  </div>
 </div>

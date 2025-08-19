@@ -1,0 +1,149 @@
+<!-- Search & Filters Bar -->
+<div class="card shadow border-0 mb-4">
+  <div class="card-header text-white" style="background: linear-gradient(90deg, #f7c6b0 60%, #b3c9d1 100%)">
+    <h2 style="color: #326273;">Invoice Analysis & Filters</h2>
+  </div>
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label small mb-1">Invoice No.</label>
+        <input class="form-control" placeholder="Enter Invoice Number" 
+               [(ngModel)]="searchInvoiceNo" (input)="applySearch()">
+      </div>
+      <div class="col-md-6">
+        <div class="form-check mt-4">
+          <input class="form-check-input" type="checkbox" id="overdueCheck">
+          <label class="form-check-label" for="overdueCheck">
+            Show Overdue Only
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="row mb-4">
+  <div class="col-md-3">
+    <div class="card shadow border-0 text-center">
+      <div class="card-body">
+        <h5 class="card-title" style="color: #326273;">Total Invoiced</h5>
+        <h3 class="text-primary">${{ totalInvoiceAmount.toLocaleString() }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow border-0 text-center">
+      <div class="card-body">
+        <h5 class="card-title" style="color: #326273;">Avg Invoice Value</h5>
+        <h3 class="text-warning">${{ avgInvoiceValue.toLocaleString() }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow border-0 text-center">
+      <div class="card-body">
+        <h5 class="card-title" style="color: #326273;">Invoice Count</h5>
+        <h3 class="text-danger">{{ totalInvoiceCount }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow border-0 text-center">
+      <div class="card-body">
+        <h5 class="card-title" style="color: #326273;">Top PO</h5>
+        <h3 class="text-info">{{ topPO || '-' }}</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row mb-4">
+  <div class="col-md-6">
+    <div class="card shadow border-0">
+      <div class="card-header">Total Invoice Amount per PO Number</div>
+      <div class="card-body invoice-chart-container">
+        <canvas id="poAmountBarChart"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow border-0">
+      <div class="card-header">Top 5 Purchase Orders Used</div>
+      <div class="card-body invoice-chart-container">
+        <canvas id="topPOBarChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Invoice Table -->
+<div class="card shadow border-0">
+  <div class="card-header text-white" style="background: linear-gradient(90deg, #f7c6b0 60%, #b3c9d1 100%)">
+    <h4 class="mb-0 fw-bold" style="color: #326273;">Invoice Details</h4>
+  </div>
+  <div class="card-body p-0">
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-2">Loading invoice data...</p>
+    </div>
+    <div *ngIf="!loading && errorMessage" class="alert alert-danger m-4 text-center">
+      <i class="fas fa-exclamation-triangle me-2"></i>
+      {{ errorMessage }}
+    </div>
+    <div *ngIf="!loading && !errorMessage">
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle invoice-table">
+          <thead>
+            <tr>
+              <th>Invoice No.</th>
+              <th>Invoice Date</th>
+              <th>PO No.</th>
+              <th>Material</th>
+              <th>Description</th>
+              <th>Quantity</th>
+              <th>Unit Price</th>
+              <th>Total Amount</th>
+              <th>Currency</th>
+              <th>Download Pdf</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of pagedData"
+                [ngStyle]="searchInvoiceNo ? {'background-color': '#e3ecf0'} : {}">
+              <td>{{ row.invoiceNo }}</td>
+              <td>{{ row.invoiceDate }}</td>
+              <td>{{ row.poNo }}</td>
+              <td>{{ row.materialNo }}</td>
+              <td>{{ row.description }}</td>
+              <td>{{ row.quantity }} {{ row.unit }}</td>
+              <td>{{ row.currency }} {{ row.unitPrice.toLocaleString() }}</td>
+              <td>{{ row.currency }} {{ row.totalAmount.toLocaleString() }}</td>
+              <td>{{ row.currency }}</td>
+              <td>
+                <button (click)="downloadPDF(row.invoiceNo)" class="download-btn">
+                  Download
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <!-- Pagination Controls -->
+        <nav *ngIf="totalPages > 1" class="mt-3">
+          <ul class="pagination justify-content-center">
+            <li class="page-item" [class.disabled]="currentPage === 1">
+              <button class="page-link" (click)="setPage(currentPage - 1)" [disabled]="currentPage === 1">&laquo;</button>
+            </li>
+            <li class="page-item" *ngFor="let page of pageNumbers" [class.active]="page === currentPage">
+              <button class="page-link" (click)="setPage(page)">{{ page }}</button>
+            </li>
+            <li class="page-item" [class.disabled]="currentPage === totalPages">
+              <button class="page-link" (click)="setPage(currentPage + 1)" [disabled]="currentPage === totalPages">&raquo;</button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>

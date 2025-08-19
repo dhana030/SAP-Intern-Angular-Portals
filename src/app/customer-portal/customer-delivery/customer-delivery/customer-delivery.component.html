@@ -1,0 +1,255 @@
+<div class="delivery-container">
+  <div class="container-fluid">
+    <!-- Search/Filter Section -->
+    <div class="filter-section">
+      <div class="filter-header">
+        <h2>Delivery Search & Filters</h2>
+        <p>Quickly find and filter your delivery information</p>
+      </div>
+      
+      <div class="filter-body">
+        <div class="filter-row">
+          <div class="filter-group">
+            <label for="deliverySearch">Delivery Number</label>
+            <input 
+              type="text" 
+              id="deliverySearch" 
+              placeholder="Enter delivery number"
+              [(ngModel)]="searchTerm"
+              (input)="onSearchChange()">
+          </div>
+          
+          <div class="filter-actions">
+            <button class="clear-btn" (click)="clearSearch()">
+              <i class="clear-icon">🔄</i>
+              Clear Filter
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Cards Section -->
+    <div class="summary-cards-section" *ngIf="deliveryData.length && !loading">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-3">
+          <div class="summary-card">
+            <div class="summary-card-header">
+              <div class="summary-icon">📦</div>
+              <h4>Total Deliveries</h4>
+            </div>
+            <div class="summary-card-body">
+              <div class="summary-value">{{ totalDeliveries }}</div>
+              <div class="summary-label">Overall Delivery Volume</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-3">
+          <div class="summary-card">
+            <div class="summary-card-header">
+              <div class="summary-icon">📊</div>
+              <h4>Total Quantity</h4>
+            </div>
+            <div class="summary-card-body">
+              <div class="summary-value">{{ totalQuantity }}</div>
+              <div class="summary-label">Total Items Delivered</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-3">
+          <div class="summary-card">
+            <div class="summary-card-header">
+              <div class="summary-icon">📅</div>
+              <h4>Latest Delivery Date</h4>
+            </div>
+            <div class="summary-card-body">
+              <div class="summary-value">{{ latestDeliveryDate }}</div>
+              <div class="summary-label">Most Recent Delivery</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-section" *ngIf="deliveryData.length && !loading">
+      <div class="card shadow-sm">
+        <div class="card-header">
+          <div class="chart-header-content">
+            <h3 class="mb-0">
+              <i class="bi bi-bar-chart-line me-2"></i>
+              Delivery Analytics
+            </h3>
+            <div class="chart-selector">
+              <label for="chartType" class="chart-label">Chart Type:</label>
+              <select 
+                id="chartType" 
+                class="chart-select" 
+                [(ngModel)]="currentChartType"
+                (change)="onChartTypeChange()">
+                <option value="deliveryType">By Delivery Type (Pie)</option>
+                <option value="date">By Date (Bar)</option>
+                <option value="material">By Material (Bar)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="chart-container">
+            <canvas id="deliveryChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12">
+        <div class="card shadow-sm">
+          <div class="card-header">
+            <h3 class="mb-0">
+              <i class="bi bi-truck me-2"></i>
+              Customer Delivery Information
+            </h3>
+            <p class="mb-0 text-light">Customer ID: {{ customerId }}</p>
+          </div>
+          <div class="card-body">
+            <!-- Loading State -->
+            <div *ngIf="loading" class="text-center py-4">
+              <div class="spinner-border" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+              <p class="mt-2">Loading delivery data...</p>
+            </div>
+
+            <!-- Error State -->
+            <div *ngIf="errorMessage" class="alert alert-danger">
+              <i class="bi bi-exclamation-triangle me-2"></i>
+              {{ errorMessage }}
+            </div>
+
+            <!-- Data Table -->
+            <div *ngIf="!loading && !errorMessage">
+              <div *ngIf="deliveryData.length === 0" class="text-center py-4">
+                <i class="bi bi-inbox text-muted" style="font-size: 3rem;"></i>
+                <p class="text-muted mt-2">No delivery data found for this customer.</p>
+              </div>
+
+              <div *ngIf="filteredData.length > 0" class="table-responsive">
+                <table class="table table-striped table-hover">
+                  <thead>
+                    <tr>
+                      <th>Delivery No</th>
+                      <th>Created Date</th>
+                      <th>Shipping Point</th>
+                      <th>Sales Org</th>
+                      <th>Type</th>
+                      <th>Delivery Date</th>
+                      <th>Item No</th>
+                      <th>Material No</th>
+                      <th>Description</th>
+                      <th>Quantity</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of paginatedDeliveryData" 
+                        [class.highlighted-row]="searchTerm && item.deliveryNo.toLowerCase().includes(searchTerm.toLowerCase())">
+                      <td>{{ item.deliveryNo }}</td>
+                      <td>{{ item.createdDate }}</td>
+                      <td>{{ item.shippingPoint }}</td>
+                      <td>{{ item.salesOrg }}</td>
+                      <td>{{ item.type }}</td>
+                      <td>{{ item.deliveryDate }}</td>
+                      <td>{{ item.itemNo }}</td>
+                      <td>{{ item.materialNo }}</td>
+                      <td>{{ item.description }}</td>
+                      <td>{{ item.quantity }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Pagination Info -->
+              <div *ngIf="filteredData.length > 0" class="pagination-info mt-3">
+                <p class="text-muted mb-2">
+                  Showing {{ startIndex }} to {{ endIndex }} of {{ filteredData.length }} entries
+                </p>
+              </div>
+
+              <!-- Pagination Controls -->
+              <div *ngIf="totalPages > 1" class="pagination-container">
+                <nav aria-label="Delivery data pagination">
+                  <ul class="pagination justify-content-center">
+                    <!-- First Page Button -->
+                    <li class="page-item" [class.disabled]="currentPage === 1">
+                      <button class="page-link pagination-btn" 
+                              (click)="goToFirstPage()" 
+                              [disabled]="currentPage === 1">
+                        <i class="bi bi-chevron-double-left"></i>
+                      </button>
+                    </li>
+
+                    <!-- Previous Page Button -->
+                    <li class="page-item" [class.disabled]="currentPage === 1">
+                      <button class="page-link pagination-btn" 
+                              (click)="goToPreviousPage()" 
+                              [disabled]="currentPage === 1">
+                        <i class="bi bi-chevron-left"></i>
+                      </button>
+                    </li>
+
+                    <!-- Page Numbers -->
+                    <li class="page-item" 
+                        *ngFor="let page of getPageNumbers()" 
+                        [class.active]="page === currentPage">
+                      <button class="page-link pagination-btn" 
+                              (click)="goToPage(page)">
+                        {{ page }}
+                      </button>
+                    </li>
+
+                    <!-- Next Page Button -->
+                    <li class="page-item" [class.disabled]="currentPage === totalPages">
+                      <button class="page-link pagination-btn" 
+                              (click)="goToNextPage()" 
+                              [disabled]="currentPage === totalPages">
+                        <i class="bi bi-chevron-right"></i>
+                      </button>
+                    </li>
+
+                    <!-- Last Page Button -->
+                    <li class="page-item" [class.disabled]="currentPage === totalPages">
+                      <button class="page-link pagination-btn" 
+                              (click)="goToLastPage()" 
+                              [disabled]="currentPage === totalPages">
+                        <i class="bi bi-chevron-double-right"></i>
+                      </button>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+
+              <!-- Summary -->
+              <div *ngIf="filteredData.length > 0" class="mt-3">
+                <div class="alert alert-info">
+                  <i class="bi bi-info-circle me-2"></i>
+                  Showing {{ filteredData.length }} of {{ deliveryData.length }} delivery records
+                </div>
+              </div>
+            </div>
+
+            <!-- No Search Results -->
+            <div *ngIf="deliveryData.length && !filteredData.length && searchTerm && !loading" class="text-center py-4">
+              <i class="bi bi-search text-muted" style="font-size: 3rem;"></i>
+              <p class="text-muted mt-2">No delivery records found matching "{{ searchTerm }}"</p>
+              <button class="btn btn-outline-primary" (click)="clearSearch()">
+                Clear Search
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

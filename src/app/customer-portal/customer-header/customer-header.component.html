@@ -1,0 +1,100 @@
+<div class="header-container">
+  <!-- Top Navbar -->
+  <nav class="top-navbar">
+    <div class="navbar-brand">
+      <h1>Customer Portal</h1>
+    </div>
+    <div class="navbar-actions">
+      <button class="logout-btn" (click)="logout()">
+        <i class="bi bi-box-arrow-right"></i>
+        Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <div class="main-content">
+    <!-- Side Navbar -->
+    <nav class="side-navbar">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a 
+            routerLink="/customer/customer-dashboard" 
+            routerLinkActive="active"
+            class="nav-link"
+            (click)="setActiveNavItem('dashboard')"
+            [class.selected]="selectedNavItem === 'dashboard'"
+          >
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a 
+            routerLink="/customer/customer-profile" 
+            routerLinkActive="active"
+            class="nav-link"
+            (click)="setActiveNavItem('profile')"
+            [class.selected]="selectedNavItem === 'profile'"
+          >
+            <i class="bi bi-person"></i>
+            Profile
+          </a>
+        </li>
+        <li class="nav-item">
+          <a 
+            routerLink="/customer/customer-inquiry" 
+            routerLinkActive="active"
+            class="nav-link"
+            (click)="setActiveNavItem('inquiry')"
+            [class.selected]="selectedNavItem === 'inquiry'"
+          >
+            <i class="bi bi-question-circle"></i>
+            Inquiry
+          </a>
+        </li>
+        <li class="nav-item">
+          <a 
+            routerLink="/customer/customer-delivery" 
+            routerLinkActive="active"
+            class="nav-link"
+            (click)="setActiveNavItem('delivery')"
+            [class.selected]="selectedNavItem === 'delivery'"
+          >
+            <i class="bi bi-truck"></i>
+            Delivery
+          </a>
+        </li>
+        <li class="nav-item">
+          <a 
+            routerLink="/customer/customer-sales" 
+            routerLinkActive="active"
+            class="nav-link"
+            (click)="setActiveNavItem('sales')"
+            [class.selected]="selectedNavItem === 'sales'"
+          >
+            <i class="bi bi-graph-up"></i>
+            Sales
+          </a>
+        </li>
+        <li class="nav-item">
+          <a 
+            routerLink="/customer/customer-finance" 
+            routerLinkActive="active"
+            class="nav-link"
+            (click)="setActiveNavItem('finance')"
+            [class.selected]="selectedNavItem === 'finance'"
+          >
+            <i class="bi bi-cash-stack"></i>
+            Finance
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Content Area -->
+    <div class="content-area">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

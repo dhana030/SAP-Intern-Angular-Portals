@@ -20,7 +20,7 @@ export class PortalSelectionComponent {
     this.router.navigate(['/vendor/login']);
   }
   goToEmployeeLogin() {
-    alert('Employee login not implemented yet!');
+    this.router.navigate(['/employee/login']);
   }
 
 }

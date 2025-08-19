@@ -1,17 +1,25 @@
 .goods-container {
-  background-color: #f9f6f3;
+  background-color: #f4f7fa;
   min-height: calc(100vh - 76px);
+  padding-top: 0;
+}
+
+.goods-container .container,
+.goods-container .row {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
 }
 
 .goods-table-card {
   border: none;
   border-radius: 18px;
-  box-shadow: 0 4px 18px rgba(227, 151, 116, 0.10);
+  box-shadow: 0 4px 18px rgba(50, 98, 115, 0.10);
   overflow: hidden;
+  margin-top: 0 !important;
 }
 
 .card-header {
-  background: linear-gradient(90deg, #fbe3d3 60%, #f7c6b0 100%) !important;
+  background: linear-gradient(90deg, #f7c6b0 60%, #b3c9d1 100%) !important;
   border: none;
   padding: 1.5rem;
   font-weight: 600;
@@ -19,8 +27,8 @@
 }
 
 .goods-table thead th {
-  background-color: #fbe3d3;
-  color: #E39774;
+  background-color: #f7c6b0;
+  color: #326273;
   font-weight: 700;
   border: none;
   padding: 1rem 0.75rem;
@@ -31,25 +39,25 @@
 .goods-table tbody td {
   padding: 0.75rem;
   vertical-align: middle;
-  border-color: #f7c6b0;
+  border-color: #e3e3e3;
   background: #fff;
-  color: #E39774;
+  color: #326273;
   font-size: 0.98rem;
 }
 
 .goods-table.table-striped tbody tr:nth-of-type(odd) {
-  background-color: #fbe3d3;
+  background-color: #e3ecf0;
 }
 
 .goods-table.table-hover tbody tr:hover {
-  background-color: #f7c6b0 !important;
-  color: #fff;
+  background-color: #b3c9d1 !important;
+  color: #222;
   transition: background 0.2s, color 0.2s;
 }
 
 .pagination .page-link {
-  color: #E39774;
-  background: #fbe3d3;
+  color: #326273;
+  background: #f7c6b0;
   border: none;
   margin: 0 2px;
   border-radius: 6px;
@@ -58,8 +66,77 @@
 }
 .pagination .page-item.active .page-link,
 .pagination .page-link:hover {
-  background: #E39774;
+  background: #326273;
   color: #fff;
+}
+
+/* Summary Cards Section */
+.summary-cards-section {
+  margin-bottom: 30px;
+}
+
+.summary-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  height: 100%;
+  transition: all 0.3s ease;
+  border: 1px solid #e5e7eb;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.summary-card-header {
+  background: linear-gradient(135deg, #f7c6b0 0%, #E39774 100%);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.summary-icon {
+  font-size: 24px;
+  background: rgba(255, 255, 255, 0.2);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.summary-card-header h4 {
+  color: #326273;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.summary-card-body {
+  padding: 20px;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.summary-value {
+  color: #326273;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.summary-label {
+  color: #333333;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.8;
 }
 
 @media (max-width: 900px) {
@@ -67,5 +144,34 @@
   .goods-table tbody td {
     font-size: 0.92rem;
     padding: 0.5rem 0.3rem;
+  }
+}
+
+/* Responsive adjustments for summary cards */
+@media (max-width: 768px) {
+  .summary-card-header {
+    padding: 15px;
+  }
+  
+  .summary-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+  
+  .summary-card-header h4 {
+    font-size: 14px;
+  }
+  
+  .summary-card-body {
+    padding: 15px;
+  }
+  
+  .summary-value {
+    font-size: 24px;
+  }
+  
+  .summary-label {
+    font-size: 12px;
   }
 }

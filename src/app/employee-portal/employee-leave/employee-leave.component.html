@@ -1,0 +1,206 @@
+<div class="leave-container">
+  <!-- Header Section -->
+  <div class="leave-header">
+    <div class="header-content">
+      <h2 class="header-title">
+        <i class="bi bi-calendar-check me-3"></i>
+        Leave Management
+      </h2>
+      <p class="header-subtitle">View and manage your leave details</p>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="!leaves.length && !errorMessage" class="loading-container">
+    <div class="spinner-container">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="loading-text">Loading leave details...</p>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="errorMessage" class="error-container">
+    <div class="alert alert-danger">
+      <i class="bi bi-exclamation-triangle me-2"></i>
+      {{ errorMessage }}
+    </div>
+  </div>
+
+  <!-- Summary Cards Section -->
+  <div *ngIf="leaves.length > 0 && !errorMessage" class="summary-cards-section mb-4">
+    <div class="row g-4">
+      <!-- Total Leave Taken -->
+      <div class="col-lg-3 col-md-6">
+        <div class="summary-card">
+          <div class="summary-card-header">
+            <div class="summary-icon">
+              <i class="bi bi-calendar-check"></i>
+            </div>
+            <h4>Total Leave Taken</h4>
+          </div>
+          <div class="summary-card-body">
+            <div class="summary-value">{{ totalLeaveTaken }}</div>
+            <div class="summary-label">Days</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leave This Month -->
+      <div class="col-lg-3 col-md-6">
+        <div class="summary-card">
+          <div class="summary-card-header">
+            <div class="summary-icon">
+              <i class="bi bi-calendar-month"></i>
+            </div>
+            <h4>This Month</h4>
+          </div>
+          <div class="summary-card-body">
+            <div class="summary-value">{{ leaveTakenThisMonth }}</div>
+            <div class="summary-label">Days</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Most Frequent Leave Type -->
+      <div class="col-lg-3 col-md-6">
+        <div class="summary-card">
+          <div class="summary-card-header">
+            <div class="summary-icon">
+              <i class="bi bi-graph-up"></i>
+            </div>
+            <h4>Most Frequent</h4>
+          </div>
+          <div class="summary-card-body">
+            <div class="summary-value">{{ mostFrequentLeaveType }}</div>
+            <div class="summary-label">Leave Type</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Latest Leave -->
+      <div class="col-lg-3 col-md-6">
+        <div class="summary-card">
+          <div class="summary-card-header">
+            <div class="summary-icon">
+              <i class="bi bi-calendar-event"></i>
+            </div>
+            <h4>Latest Leave</h4>
+          </div>
+          <div class="summary-card-body">
+            <div class="summary-value">{{ latestLeaveTaken | date:'shortDate' }}</div>
+            <div class="summary-label">Most Recent</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div *ngIf="leaves.length > 0 && !errorMessage" class="charts-section mb-4">
+    <div class="row">
+      <!-- Leave Trend Chart -->
+      <div class="col-lg-6 mb-4">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Leave Days Over Time</h3>
+          </div>
+          <div class="chart-body">
+            <div class="chart-container">
+              <canvas id="leaveTrendChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leave Type Distribution Chart -->
+      <div class="col-lg-6 mb-4">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Leave Type Distribution</h3>
+          </div>
+          <div class="chart-body">
+            <div class="chart-container">
+              <canvas id="leaveTypeChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leave Details Table -->
+  <div *ngIf="leaves.length > 0 && !errorMessage" class="table-container">
+    <div class="table-responsive">
+      <table class="table leave-table">
+                 <thead class="table-header">
+           <tr>
+             <th scope="col">Employee ID</th>
+             <th scope="col">Start Date</th>
+             <th scope="col">End Date</th>
+             <th scope="col">Absence Type</th>
+             <th scope="col">Absence Days</th>
+             <th scope="col">Reason</th>
+             <th scope="col">Quota Number</th>
+             <th scope="col">Quota Period</th>
+           </tr>
+         </thead>
+        <tbody>
+          <tr *ngFor="let leave of leaves; let i = index" 
+              [class.table-row-odd]="i % 2 === 0"
+              [class.table-row-even]="i % 2 === 1">
+            <td class="employee-id">
+              <span class="id-badge">{{ leave.employeeId || 'N/A' }}</span>
+            </td>
+            <td class="date-cell">
+              <div class="date-info">
+                <span class="date-value">{{ leave.startDate || 'N/A' }}</span>
+              </div>
+            </td>
+            <td class="date-cell">
+              <div class="date-info">
+                <span class="date-value">{{ leave.endDate || 'N/A' }}</span>
+              </div>
+            </td>
+            <td class="type-cell">
+              <span class="type-badge" [class]="getTypeClass(leave.absenceType)">
+                {{ leave.absenceType || 'N/A' }}
+              </span>
+            </td>
+            <td class="days-cell">
+              <span class="days-badge">{{ leave.absenceDays || '0' }} days</span>
+            </td>
+            <td class="reason-cell">
+              <span class="reason-text">{{ leave.reason || 'No reason provided' }}</span>
+            </td>
+            <td class="quota-cell">
+              <span class="quota-number">{{ leave.quotaNumber || 'N/A' }}</span>
+            </td>
+            <td class="quota-period-cell">
+              <div class="quota-period">
+                <div class="period-start">
+                  <small class="period-label">From:</small>
+                  <span class="period-date">{{ leave.quotaStartDate || 'N/A' }}</span>
+                </div>
+                <div class="period-end">
+                  <small class="period-label">To:</small>
+                  <span class="period-date">{{ leave.quotaEndDate || 'N/A' }}</span>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- No Data State -->
+  <div *ngIf="leaves.length === 0 && !errorMessage && !loading" class="no-data-container">
+    <div class="no-data-content">
+      <i class="bi bi-calendar-x text-muted"></i>
+      <h4 class="no-data-title">No Leave Records Found</h4>
+      <p class="no-data-text">You don't have any leave records at the moment.</p>
+    </div>
+  </div>
+</div>

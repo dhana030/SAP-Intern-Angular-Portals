@@ -1,0 +1,156 @@
+.aging-container {
+  background-color: #f4f7fa;
+  min-height: calc(100vh - 76px);
+}
+
+.aging-table thead th {
+  background-color: #f7c6b0;
+  color: #326273;
+  font-weight: 700;
+  border: none;
+  padding: 1rem 0.75rem;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.aging-table tbody td {
+  padding: 0.75rem;
+  vertical-align: middle;
+  border-color: #f7c6b0;
+  background: #fff;
+  color: #326273;
+  font-size: 0.98rem;
+}
+
+.aging-table tbody tr {
+  transition: background-color 0.2s;
+}
+
+.aging-table tbody tr[style*="background-color: #fbe3d3"] {
+  background-color: #fbe3d3 !important;
+}
+
+.aging-table td[style*="background-color: #e3ecf0"] {
+  background-color: #e3ecf0 !important;
+}
+
+.aging-table.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #fbe3d3;
+}
+
+.aging-table.table-hover tbody tr:hover {
+  background-color: #b3c9d1;
+  transition: background-color 0.2s ease;
+}
+
+/* Summary Cards */
+.card {
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(227, 151, 116, 0.10);
+  overflow: hidden;
+}
+
+.card-header {
+  background: linear-gradient(90deg, #fbe3d3 60%, #f7c6b0 100%) !important;
+  border: none;
+  padding: 1.5rem;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+/* Form Controls */
+.form-control {
+  border: 2px solid #e3ecf0;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #326273;
+  box-shadow: 0 0 0 0.2rem rgba(50, 98, 115, 0.25);
+}
+
+.form-check-input:checked {
+  background-color: #326273;
+  border-color: #326273;
+}
+
+/* Pagination */
+.pagination .page-link {
+  color: #326273;
+  border-color: #e3ecf0;
+  padding: 0.5rem 0.75rem;
+  margin: 0 2px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  background-color: #fbe3d3;
+}
+
+.pagination .page-link:hover {
+  background-color: #326273;
+  color: white;
+  border-color: #326273;
+}
+
+.pagination .page-item.active .page-link {
+  background-color: #326273;
+  border-color: #326273;
+  color: white;
+}
+
+.pagination .page-item.disabled .page-link {
+  color: #6c757d;
+  background-color: #fff;
+  border-color: #e3ecf0;
+}
+
+/* Badge Styling */
+.badge {
+  font-size: 0.8rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.badge[style*="#E39774"] {
+  background-color: #E39774 !important;
+  color: white !important;
+}
+
+.badge.bg-success {
+  background-color: #326273 !important;
+  color: white !important;
+}
+
+/* Chart Containers */
+.aging-chart-container {
+  min-height: 300px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+canvas {
+  max-height: 300px;
+  width: 100% !important;
+  height: 300px !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .col-md-3 {
+    margin-bottom: 1rem;
+  }
+  
+  .finance-tabs {
+    flex-direction: column;
+  }
+  
+  .finance-tab {
+    margin-bottom: 0.5rem;
+  }
+}

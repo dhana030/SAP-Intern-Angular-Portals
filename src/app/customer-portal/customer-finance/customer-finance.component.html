@@ -1,0 +1,45 @@
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <a routerLink="aging" class="text-decoration-none" routerLinkActive="active-finance-tab" [routerLinkActiveOptions]="{ exact: true }">
+      <div class="card text-center shadow-sm tile-card">
+        <div class="card-body py-3">
+          <i class="bi bi-hourglass-split fs-2 mb-2 text-primary"></i>
+          <h6 class="card-title mb-0">Aging</h6>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-md-3">
+    <a routerLink="memo" class="text-decoration-none" routerLinkActive="active-finance-tab" [routerLinkActiveOptions]="{ exact: true }">
+      <div class="card text-center shadow-sm tile-card">
+        <div class="card-body py-3">
+          <i class="bi bi-file-earmark-text fs-2 mb-2 text-success"></i>
+          <h6 class="card-title mb-0">Memo</h6>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-md-3">
+    <a routerLink="invoice" class="text-decoration-none" routerLinkActive="active-finance-tab" [routerLinkActiveOptions]="{ exact: true }">
+      <div class="card text-center shadow-sm tile-card">
+        <div class="card-body py-3">
+          <i class="bi bi-receipt fs-2 mb-2 text-warning"></i>
+          <h6 class="card-title mb-0">Invoice</h6>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-6 col-md-3">
+    <a routerLink="overall-sales" class="text-decoration-none" routerLinkActive="active-finance-tab" [routerLinkActiveOptions]="{ exact: true }">
+      <div class="card text-center shadow-sm tile-card">
+        <div class="card-body py-3">
+          <i class="bi bi-bar-chart-line fs-2 mb-2 text-info"></i>
+          <h6 class="card-title mb-0">Overall Sales</h6>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- This is where the child component will be rendered -->
+<router-outlet></router-outlet>

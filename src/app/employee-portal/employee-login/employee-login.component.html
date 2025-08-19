@@ -1,0 +1,79 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="card shadow-lg border-0">
+      <div class="card-header text-center py-4">
+        <h2 class="login-title mb-0">Employee Portal</h2>
+        <p class="login-subtitle mb-0">Sign in to your account</p>
+      </div>
+      
+      <div class="card-body p-4">
+        <form (ngSubmit)="onSubmit()" class="login-form">
+          
+          <!-- Employee ID Field -->
+          <div class="form-group mb-3">
+            <label for="employeeId" class="form-label">Employee ID</label>
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-person-badge"></i>
+              </span>
+              <input 
+                type="text" 
+                id="employeeId"
+                [(ngModel)]="employeeId"
+                name="employeeId"
+                class="form-control"
+                placeholder="Enter your employee ID"
+                required
+              >
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-group mb-4">
+            <label for="password" class="form-label">Password</label>
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-lock"></i>
+              </span>
+              <input 
+                [type]="showPassword ? 'text' : 'password'"
+                id="password"
+                [(ngModel)]="password"
+                name="password"
+                class="form-control"
+                placeholder="Enter your password"
+                required
+              >
+              <button 
+                type="button" 
+                class="btn btn-outline-secondary password-toggle"
+                (click)="togglePasswordVisibility()"
+              >
+                <i [class]="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="d-grid mb-3">
+            <button 
+              type="submit" 
+              class="btn btn-primary login-btn"
+              [disabled]="!employeeId || !password"
+            >
+              <i class="bi bi-box-arrow-in-right me-2"></i>
+              Sign In
+            </button>
+          </div>
+
+          <!-- Error Message -->
+          <div *ngIf="errorMessage" class="alert alert-danger">
+            <i class="bi bi-exclamation-circle me-2"></i>
+            {{ errorMessage }}
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

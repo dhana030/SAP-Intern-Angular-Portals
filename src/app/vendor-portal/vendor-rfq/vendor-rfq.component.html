@@ -9,7 +9,7 @@
           </div>
           <div class="card-body">
 
-            <!-- ✅ Search & Filter Panel -->
+            <!-- Search & Filter Panel -->
             <div class="row g-3">
               <div class="col-md-4">
                 <input type="text" class="form-control" placeholder="Search by PO Number" [(ngModel)]="searchPO" (input)="applyFilters()">
@@ -25,17 +25,96 @@
           </div>
         </div>
 
-        <!-- ✅ Chart Section -->
-        <div class="card shadow border-0 mb-4">
-          <div class="card-header bg-primary text-white">
-            <h3 style="color: #326273;">RFQ Trend Over Time</h3>
+        <!-- Summary Cards Section -->
+        <div class="summary-cards-section mb-4" *ngIf="!loading && !errorMessage">
+          <div class="row">
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="summary-card">
+                <div class="summary-card-header">
+                  <div class="summary-icon">📋</div>
+                  <h4>Total RFQs</h4>
+                </div>
+                <div class="summary-card-body">
+                  <div class="summary-value">{{ totalRfqs }}</div>
+                  <div class="summary-label">Request for Quotations</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="summary-card">
+                <div class="summary-card-header">
+                  <div class="summary-icon">📦</div>
+                  <h4>Unique Materials</h4>
+                </div>
+                <div class="summary-card-body">
+                  <div class="summary-value">{{ uniqueMaterials }}</div>
+                  <div class="summary-label">Different Materials</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-3">
+              <div class="summary-card">
+                <div class="summary-card-header">
+                  <div class="summary-icon">⏰</div>
+                  <h4>Avg Delivery Days</h4>
+                </div>
+                <div class="summary-card-body">
+                  <div class="summary-value">{{ averageDeliveryDays }}</div>
+                  <div class="summary-label">Days to Delivery</div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- <div class="col-lg-3 col-md-6 mb-3">
+              <div class="summary-card">
+                <div class="summary-card-header">
+                  <div class="summary-icon">📅</div>
+                  <h4>Latest RFQ Date</h4>
+                </div>
+                <div class="summary-card-body">
+                  <div class="summary-value">{{ latestRfqDate }}</div>
+                  <div class="summary-label">Most Recent</div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="card-body">
-            <canvas id="rfqChart" height="100"></canvas>
+        </div> -->
+
+        <!-- Charts Section -->
+        <div class="charts-section mb-4" *ngIf="!loading && !errorMessage">
+          <div class="row">
+            <!-- First Chart: RFQ Trend -->
+            <div class="col-lg-6 mb-4">
+              <div class="card shadow border-0">
+                <div class="card-header" style="background: linear-gradient(90deg, #f7c6b0 60%, #b3c9d1 100%)">
+                  <h3 style="color: #326273; margin: 0;">RFQ Trend Over Time</h3>
+                </div>
+                <div class="card-body">
+                  <div class="chart-container">
+                    <canvas id="rfqChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Second Chart: Material Distribution -->
+            <div class="col-lg-6 mb-4">
+              <div class="card shadow border-0">
+                <div class="card-header" style="background: linear-gradient(90deg, #f7c6b0 60%, #b3c9d1 100%)">
+                  <h3 style="color: #326273; margin: 0;">Material Distribution</h3>
+                </div>
+                <div class="card-body">
+                  <div class="chart-container">
+                    <canvas id="materialChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="col-12 col-lg-11">
+
         <!-- RFQ List Table Card -->
         <div class="card table-card shadow border-0">
           <div class="card-header" style="background: linear-gradient(90deg, #f7c6b0 60%, #b3c9d1 100%)">

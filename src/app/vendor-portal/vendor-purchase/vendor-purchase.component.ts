@@ -4,18 +4,29 @@ import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import Chart from 'chart.js/auto';
 
+interface PurchaseItem {
+  vendorId: string;
+  poNumber: string;
+  docDate: string;
+  deliveryDate: string;
+  material: string;
+  itemNumber: string;
+  unit: string;
+  deliveryStatus: string;
+}
+
 @Component({
   selector: 'app-vendor-purchase',
   standalone: true,
-  imports: [CommonModule , FormsModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './vendor-purchase.component.html',
   styleUrl: './vendor-purchase.component.css'
 })
 export class VendorPurchaseComponent {
 
-  purchaseData: any[] = [];
-  filteredData: any[] = [];
-  pagedData: any[] = [];
+  purchaseData: PurchaseItem[] = [];
+  filteredData: PurchaseItem[] = [];
+  pagedData: PurchaseItem[] = [];
 
   currentPage = 1;
   pageSize = 7;
@@ -24,21 +35,28 @@ export class VendorPurchaseComponent {
   loading = true;
   errorMessage = '';
 
-   // ✅ Search filters
-   searchPO = '';
-   searchMaterial = '';
-   searchDocDate = '';
-   searchDeliveryDate = '';
+  // Search filters
+  searchPO = '';
+  searchMaterial = '';
+  searchDocDate = '';
+  searchDeliveryDate = '';
 
-   // ✅ Highlight vars
+  // Highlight vars
   highlightedPO = '';
   highlightedMaterial = '';
   highlightedDocDate = '';
   highlightedDeliveryDate = '';
 
-   // ✅ Chart toggle
+  // Chart toggle
   chartMode: 'time' | 'material' = 'time';
   poChart: any;
+
+  // Summary card data
+  totalPurchaseOrders = 0;
+  uniqueMaterials = 0;
+  overdueOrders = 0;
+  upcomingDeliveries = 0;
+  latestPODate = '';
 
   constructor(private http: HttpClient) {}
 
@@ -50,7 +68,6 @@ export class VendorPurchaseComponent {
       return;
     }
 
-    // ✅ Call backend with vendorId
     this.fetchPurchaseOrders(vendorId);
   }
 
@@ -79,6 +96,7 @@ export class VendorPurchaseComponent {
         this.filteredData = [...this.purchaseData];
         this.totalPages = Math.ceil(this.filteredData.length / this.pageSize);
         this.setPage(1);
+        this.calculateSummary();
         this.loading = false;
 
         this.renderPoChart();
@@ -92,8 +110,35 @@ export class VendorPurchaseComponent {
     });
   }
 
-  
-  // ✅ Apply filters + Highlight + Auto-jump
+  // Summary card calculations
+  calculateSummary() {
+    if (!this.purchaseData.length) return;
+
+    this.totalPurchaseOrders = this.purchaseData.length;
+    this.uniqueMaterials = new Set(this.purchaseData.map(item => item.material)).size;
+    
+    // Calculate overdue and upcoming deliveries
+    const today = new Date();
+    this.overdueOrders = this.purchaseData.filter(item => {
+      if (item.deliveryDate === 'N/A') return false;
+      const deliveryDate = new Date(item.deliveryDate);
+      return deliveryDate < today;
+    }).length;
+
+    this.upcomingDeliveries = this.purchaseData.filter(item => {
+      if (item.deliveryDate === 'N/A') return false;
+      const deliveryDate = new Date(item.deliveryDate);
+      const diffDays = Math.ceil((deliveryDate.getTime() - today.getTime()) / (1000 * 3600 * 24));
+      return diffDays > 0 && diffDays <= 7; // Next 7 days
+    }).length;
+
+    // Get latest PO date
+    const dates = this.purchaseData.map(item => new Date(item.docDate));
+    const latestDate = new Date(Math.max(...dates.map(d => d.getTime())));
+    this.latestPODate = latestDate.toLocaleDateString();
+  }
+
+  // Apply filters + Highlight + Auto-jump
   applyFilters() {
     this.filteredData = this.purchaseData.filter((po) => {
       const matchPO = this.searchPO ? po.poNumber.includes(this.searchPO) : true;
@@ -115,13 +160,13 @@ export class VendorPurchaseComponent {
     this.totalPages = Math.ceil(this.filteredData.length / this.pageSize);
     this.setPage(1);
 
-    // ✅ Remember what to highlight
+    // Remember what to highlight
     this.highlightedPO = this.searchPO || '';
     this.highlightedMaterial = this.searchMaterial || '';
     this.highlightedDocDate = this.searchDocDate || '';
     this.highlightedDeliveryDate = this.searchDeliveryDate || '';
 
-    // ✅ Auto-jump to matching PO if exists
+    // Auto-jump to matching PO if exists
     if (this.highlightedPO) {
       const matchIndex = this.filteredData.findIndex(po => po.poNumber.includes(this.highlightedPO));
       if (matchIndex >= 0) {
@@ -132,8 +177,6 @@ export class VendorPurchaseComponent {
 
     this.renderPoChart();
   }
-
-
 
   setPage(page: number) {
     if (page < 1 || page > this.totalPages) return;
@@ -167,7 +210,7 @@ export class VendorPurchaseComponent {
     return Array(this.totalPages).fill(0).map((_, i) => i + 1);
   }
 
-  // ✅ Highlight helpers (returns true/false)
+  // Highlight helpers (returns true/false)
   isMaterialMatch(material: string): boolean {
     return !!this.highlightedMaterial && material.toLowerCase().includes(this.highlightedMaterial.toLowerCase());
   }
@@ -180,13 +223,13 @@ export class VendorPurchaseComponent {
     return !!this.highlightedDeliveryDate && date === this.highlightedDeliveryDate;
   }
 
-  // ✅ Toggle chart mode
+  // Toggle chart mode
   toggleChart() {
     this.chartMode = this.chartMode === 'time' ? 'material' : 'time';
     this.renderPoChart();
   }
 
-  // ✅ Render chart based on chartMode
+  // Render chart based on chartMode
   renderPoChart() {
     if (this.poChart) this.poChart.destroy();
 
@@ -197,7 +240,7 @@ export class VendorPurchaseComponent {
       const groupedByDate = this.filteredData.reduce((acc, po) => {
         acc[po.docDate] = (acc[po.docDate] || 0) + 1;
         return acc;
-      }, {});
+      }, {} as { [key: string]: number });
       const labels = Object.keys(groupedByDate).sort();
       const dataCounts = Object.values(groupedByDate);
 
@@ -223,7 +266,7 @@ export class VendorPurchaseComponent {
       const groupedByMaterial = this.filteredData.reduce((acc, po) => {
         acc[po.material] = (acc[po.material] || 0) + 1;
         return acc;
-      }, {});
+      }, {} as { [key: string]: number });
       const labels = Object.keys(groupedByMaterial);
       const dataCounts = Object.values(groupedByMaterial);
 
@@ -245,5 +288,4 @@ export class VendorPurchaseComponent {
       });
     }
   }
-
 }
